@@ -35,3 +35,10 @@ Select Settings > Pages > Deploy from a branch, branch main, folder / (root). Al
 - Exact user-selected model: [iPhone 18 Pro Max by Ranguel](https://sketchfab.com/3d-models/iphone-18-pro-max-00c7189b1cb84cc79dc4d919400f3f03), Creative Commons Attribution, embedded using the official Sketchfab Viewer API. This is a fan-made, non-official model; credits are shown beside the viewer. 
 - Native scroll progress drives the viewer's camera using its original framing, and chapters transition across a sticky scene. The original photograph remains as the poster when WebGL or the external viewer is unavailable. The 3D source file was not downloaded; a licensed GLB upload would permit a direct Three.js pipeline in a later revision.
 - Full-bleed editorial styling, Inter / Inter Tight type, reveal masks, photographic parallax, reduced-motion support. The static wizard and pricing approximation remain a demonstration.
+
+## V4 — PhoneCycle brand, business landing and carbon experience
+- Original PhoneCycle brand logo assets and root colour definitions from the public website; retained the KM-DEV editorial Inter / Inter Tight typography.
+- Business hero, financial/security/logistics/circular benefits and interactive example fleet workflow rebuilt. All sample numbers are marked as examples, not live offers.
+- The exact Ranguel Sketchfab phone is a freely orbitable viewer, without automated camera movement or model animation. The hosted viewer still requires WebGL and may show mandatory Sketchfab branding; a licensed GLB is needed for an entirely native Three.js model.
+- Original Canvas2D carbon-scroll choreography: a handset particle sculpture morphs into a leaf, with a scroll-linked indicative 70 kg figure from PhoneCycle's own site. Reduced motion and non-WebGL displays are supported; actual avoided impact varies.
+- The site is an independent KM-DEV redesign concept. Confirm rights for commercial use of third-party photographs and brand assets before production.
