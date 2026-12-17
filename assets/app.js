@@ -1093,7 +1093,8 @@
             box.querySelector('#question-title')?.focus({
                 preventScroll: true
             });
-            if (innerWidth < 760) form.scrollIntoView({
+            const rect = form.getBoundingClientRect();
+            if (innerWidth < 760 || rect.top < 105 || rect.top > innerHeight * .45) form.scrollIntoView({
                 block: 'start',
                 behavior: 'smooth'
             });

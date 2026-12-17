@@ -271,7 +271,7 @@ function renderWizard(focus=false){
  next.innerHTML=(k==='details'?t('Voltooi demo','Finish demo'):t('Volgende','Next'))+' '+arrow;
  back.innerHTML=svgIcon('back')+' '+(current===0?t('Stoppen','Exit'):t('Terug','Back'));topBack.innerHTML=back.innerHTML;
  box.innerHTML=stepContent(k); next.disabled=!validStep(k); updateAside();
- if(focus){box.querySelector<HTMLElement>('#question-title')?.focus({preventScroll:true}); if(innerWidth<760)form.scrollIntoView({block:'start',behavior:'smooth'});}
+ if(focus){box.querySelector<HTMLElement>('#question-title')?.focus({preventScroll:true}); const rect=form.getBoundingClientRect();if(innerWidth<760||rect.top<105||rect.top>innerHeight*.45)form.scrollIntoView({block:'start',behavior:'smooth'});}
  const search=box.querySelector<HTMLInputElement>('#model-search');
  search?.addEventListener('input',()=>{
   let count=0;box.querySelectorAll<HTMLElement>('[data-model]').forEach(n=>{const show=n.dataset.model!.includes(search.value.trim().toLowerCase());n.hidden=!show; if(show)count++;});

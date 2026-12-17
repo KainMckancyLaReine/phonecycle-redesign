@@ -259,18 +259,23 @@ function createStudio(container:HTMLElement,mode:StudioMode){
  }
  function tick(now:number){frame=requestAnimationFrame(tick);draw(now)}
  draw(performance.now());if(!reduced)frame=requestAnimationFrame(tick);
- renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(frame);container.classList.remove('studio-ready');container.classList.add('studio-unavailable');controls.hidden=true;instruction.hidden=true;mount.dataset.rendered='false';});
+ renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(frame);container.classList.remove('studio-ready');showPhotoFallback(container);controls.hidden=true;instruction.hidden=true;mount.dataset.rendered='false';});
  addEventListener('pagehide',()=>{cancelAnimationFrame(frame);ro.disconnect();obs.disconnect();renderer.dispose();env.dispose()},{once:true});
  return {resize};
+}
+function showPhotoFallback(s:HTMLElement){
+ s.classList.add('studio-unavailable');
+ const subtitle=s.querySelector('[data-scene-sub]');if(subtitle)subtitle.textContent=copy('Originele productfoto','Original product photo');
+ const mount=s.querySelector('.three-mount');if(mount)mount.setAttribute('aria-hidden','true');
 }
 async function initStudios(){
  const studios=[...document.querySelectorAll<HTMLElement>('[data-studio]')];if(!studios.length)return;
  try{
   THREE=await loadThree();
-  studios.forEach(s=>{try{createStudio(s,s.dataset.studio as StudioMode)}catch(err){console.warn('PhoneCycle 3D fallback:',err);s.classList.add('studio-unavailable')}});
+  studios.forEach(s=>{try{createStudio(s,s.dataset.studio as StudioMode)}catch(err){console.warn('PhoneCycle 3D fallback:',err);showPhotoFallback(s)}});
  }catch(err){
   console.warn('PhoneCycle 3D library unavailable; showing original device photography.',err);
-  studios.forEach(s=>s.classList.add('studio-unavailable'));
+  studios.forEach(showPhotoFallback);
  }
 }
 function initMotion(){

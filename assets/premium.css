@@ -127,3 +127,11 @@ body{background:#f7f9f8;font-family:"DM Sans",Arial,sans-serif}
 
 /* Keep the real product photo fully usable if no GPU is exposed. */
 .hero.cinematic:has(.studio-unavailable){height:auto;min-height:0}.hero.cinematic:has(.studio-unavailable) .hero-sticky{position:relative;min-height:100svh;height:auto}.studio-unavailable .three-mount{display:none}
+
+/* Preserve genuine studio photography without a white thumbnail surround. */
+.studio-fallback{height:auto;max-height:92%;width:min(79%,478px);aspect-ratio:1;object-fit:contain;background:none;padding:0;border-radius:0;box-shadow:none;clip-path:inset(.95% 10.1% .85% 10.1% round 8%);transform:rotate(-8deg) translateY(-2%);transform-origin:center}
+.studio-unavailable .studio-fallback{animation:photo-hover 6.5s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes photo-hover{0%,100%{transform:rotate(-8deg) translateY(-3%)}50%{transform:rotate(-5deg) translateY(-6%)}}
+.wizard-box{scroll-margin-top:106px}
+@media(max-width:700px){.studio-fallback{width:min(88%,410px);height:auto;max-height:92%;transform:rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){.studio-unavailable .studio-fallback{animation:none}}

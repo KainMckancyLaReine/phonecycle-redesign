@@ -636,7 +636,7 @@ function createStudio(container, mode) {
         e.preventDefault();
         cancelAnimationFrame(frame);
         container.classList.remove('studio-ready');
-        container.classList.add('studio-unavailable');
+        showPhotoFallback(container);
         controls.hidden = true;
         instruction.hidden = true;
         mount.dataset.rendered = 'false';
@@ -654,6 +654,13 @@ function createStudio(container, mode) {
         resize
     };
 }
+function showPhotoFallback(s) {
+    s.classList.add('studio-unavailable');
+    const subtitle = s.querySelector('[data-scene-sub]');
+    if (subtitle) subtitle.textContent = copy('Originele productfoto', 'Original product photo');
+    const mount = s.querySelector('.three-mount');
+    if (mount) mount.setAttribute('aria-hidden', 'true');
+}
 async function initStudios() {
     const studios = [
         ...document.querySelectorAll('[data-studio]')
@@ -666,12 +673,12 @@ async function initStudios() {
                 createStudio(s, s.dataset.studio);
             } catch (err) {
                 console.warn('PhoneCycle 3D fallback:', err);
-                s.classList.add('studio-unavailable');
+                showPhotoFallback(s);
             }
         });
     } catch (err) {
         console.warn('PhoneCycle 3D library unavailable; showing original device photography.', err);
-        studios.forEach((s)=>s.classList.add('studio-unavailable'));
+        studios.forEach(showPhotoFallback);
     }
 }
 function initMotion() {
