@@ -29,7 +29,7 @@ function experience(){
  const chapters=[...section.querySelectorAll<HTMLElement>('[data-chapter]')];
  const buttons=[...section.querySelectorAll<HTMLButtonElement>('[data-orbit]')];
  const interact=section.querySelector<HTMLButtonElement>('[data-interact]')!;
- let api:any,base:Camera|null=null,p=0,loop=0,last=0,active=-1,manual:number|null=null,manualProgress=0,free=false,ready=false,loading=false,direct=false;
+ let api:any,base:Camera|null=null,p=0,loop=0,last=0,active=-1,manual:number|null=null,manualProgress=0,free=false,ready=false,loading=false,direct=false,directLoaded=false,lastSent=-1;
  function setChapter(n:number){
   if(n===active)return;active=n;
   chapters.forEach((c,i)=>{c.classList.toggle('active',i===n);c.setAttribute('aria-hidden',String(i!==n))});
@@ -37,6 +37,7 @@ function experience(){
  }
  function applyCamera(progress:number,duration=.18){
   if(!api||!base||free||!ready||reduced&&manual===null)return;
+  if(duration===.18&&Math.abs(progress-lastSent)<.0025)return;lastSent=progress;
   // Orbit around the original camera target rather than guessing model coordinates.
   // Sketchfab world-space uses a Z-up orbit; scale is relative to the author's initial framing.
   const a=base.position.map((v,i)=>v-base!.target[i]) as V3;
@@ -53,17 +54,18 @@ function experience(){
   free=value;iframe.tabIndex=value?0:-1;shell.classList.toggle('viewer-interactive',value);interact.setAttribute('aria-pressed',String(value));
   interact.innerHTML=value?msg('Terug naar scroll','Back to scroll'):msg('Zelf draaien','Explore in 3D');
   if(value&&!ready&&!direct){openDirect()}
-  if(!value){manual=null;applyCamera(p,.6)}
+  else if(value&&direct&&directLoaded){shell.classList.add('viewer-ready');status.hidden=true}
+  if(!value){manual=null;if(direct){shell.classList.remove('viewer-ready');status.hidden=false;status.textContent=msg('Productfoto · kies Zelf draaien voor het originele model.','Product photo · choose Explore in 3D for the original model.')}applyCamera(p,.6)}
  }
  function openDirect(){
   direct=true;shell.classList.add('viewer-direct');
   iframe.src=EMBED;status.textContent=msg('Open de 3D-weergave hieronder of via Sketchfab.','Open the 3D viewer below or on Sketchfab.');
-  iframe.addEventListener('load',()=>{shell.classList.add('viewer-ready');status.hidden=true},{once:true});
+  iframe.addEventListener('load',()=>{directLoaded=true;if(free){shell.classList.add('viewer-ready');status.hidden=true}},{once:true});
  }
  function fallback(){
   if(ready||direct)return;
   shell.classList.add('viewer-fallback');status.hidden=false;
-  status.textContent=msg('3D is op dit apparaat niet beschikbaar. Bekijk de productfoto of open het model zelf.','3D is unavailable on this device. View the product image or open the original model.');
+  status.textContent=msg('3D-weergave niet geladen. Je ziet de interactieve productfoto.','3D viewer not loaded. You are viewing the interactive product image.');
  }
  async function startViewer(){
   if(loading)return;loading=true;
@@ -89,12 +91,12 @@ function experience(){
   p=reduced?0:clamp(-rect.top/dist);
   section.style.setProperty('--journey-progress',p.toFixed(4));
   if(manual!==null&&Math.abs(p-manualProgress)>.075)manual=null;
-  const vp=manual??p;const chapter=vp<.33?0:vp<.68?1:2;setChapter(chapter);
+  const vp=manual??p;section.style.setProperty('--view-progress',vp.toFixed(4));const chapter=vp<.33?0:vp<.68?1:2;setChapter(chapter);
   const now=performance.now();
   if(rect.bottom>60&&rect.top<innerHeight&&now-last>115){last=now;if(!free&&manual===null)applyCamera(p,.18)}
   loop=requestAnimationFrame(update);
  }
- buttons.forEach((b,i)=>b.addEventListener('click',()=>{if(direct){setInteractive(true);return}setInteractive(false);manual=[0,.5,1][i];manualProgress=p;setChapter(i);applyCamera(manual,.85);if(!ready){shell.classList.remove('viewer-fallback');startViewer();}}));
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>{setInteractive(false);manual=[0,.5,1][i];manualProgress=p;setChapter(i);applyCamera(manual,.85);if(!ready&&!direct&&!loading){startViewer()}}));
  interact.addEventListener('click',()=>setInteractive(!free));
  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){startViewer();io.disconnect()}},{rootMargin:'900px 0px'});io.observe(section);
  loop=requestAnimationFrame(update);

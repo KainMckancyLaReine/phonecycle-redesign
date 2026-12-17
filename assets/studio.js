@@ -46,7 +46,7 @@ function experience() {
         ...section.querySelectorAll('[data-orbit]')
     ];
     const interact = section.querySelector('[data-interact]');
-    let api, base = null, p = 0, loop = 0, last = 0, active = -1, manual = null, manualProgress = 0, free = false, ready = false, loading = false, direct = false;
+    let api, base = null, p = 0, loop = 0, last = 0, active = -1, manual = null, manualProgress = 0, free = false, ready = false, loading = false, direct = false, directLoaded = false, lastSent = -1;
     function setChapter(n) {
         if (n === active) return;
         active = n;
@@ -58,6 +58,8 @@ function experience() {
     }
     function applyCamera(progress, duration = .18) {
         if (!api || !base || free || !ready || reduced && manual === null) return;
+        if (duration === .18 && Math.abs(progress - lastSent) < .0025) return;
+        lastSent = progress;
         const a = base.position.map((v, i)=>v - base.target[i]);
         const r = Math.hypot(...a);
         if (!Number.isFinite(r) || r < .00001) return;
@@ -97,9 +99,17 @@ function experience() {
         interact.innerHTML = value ? msg('Terug naar scroll', 'Back to scroll') : msg('Zelf draaien', 'Explore in 3D');
         if (value && !ready && !direct) {
             openDirect();
+        } else if (value && direct && directLoaded) {
+            shell.classList.add('viewer-ready');
+            status.hidden = true;
         }
         if (!value) {
             manual = null;
+            if (direct) {
+                shell.classList.remove('viewer-ready');
+                status.hidden = false;
+                status.textContent = msg('Productfoto · kies Zelf draaien voor het originele model.', 'Product photo · choose Explore in 3D for the original model.');
+            }
             applyCamera(p, .6);
         }
     }
@@ -109,8 +119,11 @@ function experience() {
         iframe.src = EMBED;
         status.textContent = msg('Open de 3D-weergave hieronder of via Sketchfab.', 'Open the 3D viewer below or on Sketchfab.');
         iframe.addEventListener('load', ()=>{
-            shell.classList.add('viewer-ready');
-            status.hidden = true;
+            directLoaded = true;
+            if (free) {
+                shell.classList.add('viewer-ready');
+                status.hidden = true;
+            }
         }, {
             once: true
         });
@@ -119,7 +132,7 @@ function experience() {
         if (ready || direct) return;
         shell.classList.add('viewer-fallback');
         status.hidden = false;
-        status.textContent = msg('3D is op dit apparaat niet beschikbaar. Bekijk de productfoto of open het model zelf.', '3D is unavailable on this device. View the product image or open the original model.');
+        status.textContent = msg('3D-weergave niet geladen. Je ziet de interactieve productfoto.', '3D viewer not loaded. You are viewing the interactive product image.');
     }
     async function startViewer() {
         if (loading) return;
@@ -174,6 +187,7 @@ function experience() {
         section.style.setProperty('--journey-progress', p.toFixed(4));
         if (manual !== null && Math.abs(p - manualProgress) > .075) manual = null;
         const vp = manual ?? p;
+        section.style.setProperty('--view-progress', vp.toFixed(4));
         const chapter = vp < .33 ? 0 : vp < .68 ? 1 : 2;
         setChapter(chapter);
         const now = performance.now();
@@ -184,10 +198,6 @@ function experience() {
         loop = requestAnimationFrame(update);
     }
     buttons.forEach((b, i)=>b.addEventListener('click', ()=>{
-            if (direct) {
-                setInteractive(true);
-                return;
-            }
             setInteractive(false);
             manual = [
                 0,
@@ -197,8 +207,7 @@ function experience() {
             manualProgress = p;
             setChapter(i);
             applyCamera(manual, .85);
-            if (!ready) {
-                shell.classList.remove('viewer-fallback');
+            if (!ready && !direct && !loading) {
                 startViewer();
             }
         }));

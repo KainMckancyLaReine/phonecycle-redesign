@@ -259,3 +259,10 @@ section{scroll-margin-top:100px}
  .v3-scroll-cue{display:none}
 }
 .photo-credit a{text-decoration:underline;text-underline-offset:2px}.product-image-unavailable{font-size:13px;color:#57715a;text-align:center;padding:20px}
+/* Image-based camera motion for GPUs without WebGL: actual product image, not a fabricated 3D handset. */
+.v3-journey{--view-progress:0}
+.viewer-photo{position:absolute;inset:5% 8% 7%;width:84%;height:88%;max-width:none;max-height:none;object-fit:contain;transform:translateY(calc(-6% * var(--view-progress))) rotate(calc(-5deg * var(--view-progress))) scale(calc(.97 + .36 * var(--view-progress)));transform-origin:49% 35%;transition:transform .65s cubic-bezier(.17,.8,.2,1)}
+.viewer-fallback .viewer-label span{display:none}
+.viewer-fallback .viewer-label:after{content:"PHOTO";font-size:9px;color:#c4f26b}
+html[lang=nl] .viewer-fallback .viewer-label:after{content:"FOTO"}
+@media(prefers-reduced-motion:reduce){.viewer-photo{transform:none;transition:none}}
