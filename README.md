@@ -29,3 +29,9 @@ Select Settings > Pages > Deploy from a branch, branch main, folder / (root). Al
 - Custom line icon set; no emoji icons.
 - Continued static TypeScript architecture; no backend changes. All financial figures are illustrative.
 - Rebuild studio JavaScript: `node -e "const fs=require('node:fs');const {stripTypeScriptTypes}=require('node:module');fs.writeFileSync('assets/studio.js',stripTypeScriptTypes(fs.readFileSync('src/studio.ts','utf8'),{mode:'transform'}))"`.
+
+## V3 — real-asset cinematic redesign
+- Product photography: Apple Newsroom iPhone 18 Pro & Pro Max launch images (September 9, 2026) and NBB product imagery, credited inline. The site retains original PhoneCycle product photos for older devices. Verify third-party image usage terms before commercial rollout.
+- Exact user-selected model: [iPhone 18 Pro Max by Ranguel](https://sketchfab.com/3d-models/iphone-18-pro-max-00c7189b1cb84cc79dc4d919400f3f03), Creative Commons Attribution, embedded using the official Sketchfab Viewer API. This is a fan-made, non-official model; credits are shown beside the viewer. 
+- Native scroll progress drives the viewer's camera using its original framing, and chapters transition across a sticky scene. The original photograph remains as the poster when WebGL or the external viewer is unavailable. The 3D source file was not downloaded; a licensed GLB upload would permit a direct Three.js pipeline in a later revision.
+- Full-bleed editorial styling, Inter / Inter Tight type, reveal masks, photographic parallax, reduced-motion support. The static wizard and pricing approximation remain a demonstration.
