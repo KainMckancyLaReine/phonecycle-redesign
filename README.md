@@ -21,3 +21,11 @@ node -e "const fs=require('node:fs');const {stripTypeScriptTypes}=require('node:
 
 ## GitHub Pages
 Select Settings > Pages > Deploy from a branch, branch main, folder / (root). All ten routes work as static directory index pages.
+
+## V2 — Product Studio
+- A hand-built procedural Three.js smartphone model with physically based glass, titanium-inspired materials, camera lenses, side controls, lighting, and interactive viewing modes.
+- GSAP / ScrollTrigger and Lenis enhance the individual section choreographies when available. Native scrolling and real device photos remain usable when WebGL or the CDN is unavailable.
+- The interactive model is an original approximation, not an official Apple 3D file. The source site's actual iPhone product photographs are used for device selection and fallback.
+- Custom line icon set; no emoji icons.
+- Continued static TypeScript architecture; no backend changes. All financial figures are illustrative.
+- Rebuild studio JavaScript: `node -e "const fs=require('node:fs');const {stripTypeScriptTypes}=require('node:module');fs.writeFileSync('assets/studio.js',stripTypeScriptTypes(fs.readFileSync('src/studio.ts','utf8'),{mode:'transform'}))"`.
