@@ -1,3 +1,4 @@
+(() => {
 type Page = 'home'|'sell'|'business'|'terms'|'privacy';
 const body = document.body;
 const root = body.dataset.root || './';
@@ -384,3 +385,5 @@ function init() {
  },true);
 }
 init();
+
+})();
