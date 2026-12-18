@@ -108,6 +108,29 @@ function teardown(){
  observer.observe(host);document.addEventListener('visibilitychange',sync);
  addEventListener('pagehide',()=>{observer.disconnect();host.dataset.previewPaused='true'},{once:true});
 }
+/** Local access gate. The PIN is never stored, logged or sent; ciphertext is decrypted only on a successful entry. */
+function licenseGate(){
+ const gate=document.querySelector<HTMLElement>('[data-license-gate]');if(!gate)return;
+ const form=gate.querySelector<HTMLFormElement>('.access-form')!,input=gate.querySelector<HTMLInputElement>('#access-pin')!,button=gate.querySelector<HTMLButtonElement>('.access-submit')!,error=gate.querySelector<HTMLElement>('.access-error')!,panel=gate.querySelector<HTMLElement>('.access-unlocked')!;
+ const bytes=(s:string)=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+ let checking=false;
+ const lock=()=>{panel.replaceChildren();panel.hidden=true;form.hidden=false;input.value='';error.textContent='';input.removeAttribute('aria-invalid');input.focus()};
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();if(checking)return;
+  const code=input.value;input.value='';error.textContent='';input.removeAttribute('aria-invalid');
+  if(!/^[0-9]{4}$/.test(code)){error.textContent=msg('Voer een geldige toegangscode in.','Enter a valid access code.');input.setAttribute('aria-invalid','true');input.focus();return}
+  checking=true;button.disabled=true;button.setAttribute('aria-busy','true');
+  try{
+   if(!crypto.subtle)throw new Error('Unsupported secure context');
+   const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(gate.dataset.salt!),iterations:180000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
+   const decrypted=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(gate.dataset.iv!)},key,bytes(gate.dataset.payload!));
+   panel.innerHTML=new TextDecoder().decode(decrypted);form.hidden=true;panel.hidden=false;panel.querySelector<HTMLElement>('h2')?.setAttribute('tabindex','-1');panel.querySelector<HTMLElement>('h2')?.focus();panel.querySelector('[data-license-lock]')?.addEventListener('click',lock);
+  }catch{error.textContent=msg('Onjuiste toegangscode. Probeer het opnieuw.','Incorrect access code. Try again.');input.setAttribute('aria-invalid','true');await new Promise(r=>setTimeout(r,700));input.focus()}
+  finally{checking=false;button.disabled=false;button.removeAttribute('aria-busy')}
+ });
+ addEventListener('pageshow',e=>{if(e.persisted&&!panel.hidden)lock()});
+}
 /** Original isometric living-world diorama. Layered voxel geology, river, woodland, wind and clouds. */
 type Voxel = {x:number;z:number;y:number;h:number;size:number;top:string;left:string;right:string;grow?:number};
 function carbon(){
@@ -204,7 +227,7 @@ function motion(){
  }
  document.querySelectorAll<HTMLElement>('.model-card,.feature').forEach(el=>{el.addEventListener('pointermove',ev=>{const r=el.getBoundingClientRect();el.style.setProperty('--tiltx',((ev.clientY-r.top)/r.height-.5)*-8+'deg');el.style.setProperty('--tilty',((ev.clientX-r.left)/r.width-.5)*8+'deg');el.style.setProperty('--spotx',(ev.clientX-r.left)+'px');el.style.setProperty('--spoty',(ev.clientY-r.top)+'px')});el.addEventListener('pointerleave',()=>{el.style.setProperty('--tiltx','0deg');el.style.setProperty('--tilty','0deg')})});
 }
-function start(){motion();nativePhones();teardown();carbon();sectionMotion()}
+function start(){motion();nativePhones();teardown();licenseGate();carbon();sectionMotion()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 
 function sectionMotion(){

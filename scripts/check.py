@@ -23,7 +23,7 @@ class Page(HTMLParser):
  def handle_data(self,d):
   if self.reading:self.title+=d
   if self.read_schema:self.schema+=d
-files=sorted(root.rglob('index.html'));assert len(files)==12,len(files)
+files=sorted(root.rglob('index.html'));assert len(files)==14,len(files)
 titles=set();descriptions=set();canonicals=set()
 pages={}
 for f in files:
@@ -34,6 +34,8 @@ for f in files:
  elif f.relative_to(root).as_posix() in ('index.html','en/index.html'):
   assert html.count('data-native-phone')==1 and 'data-teardown data-preview-paused=' not in html,(f,'home phone')
  assert not any(x in p.title.lower() for x in ('demo','ontwerpconcept','demonstration')),(f,'page title');
+ if 'credits' in f.relative_to(root).parts: assert 'data-license-gate' in html and 'data-payload=' in html and 'type="password"' in html and 'Peter_D' not in html
+ if 'attribution' in f.relative_to(root).parts: assert 'Peter_D' in html and 'creativecommons.org/licenses/by/4.0/' in html
  assert p.tags.count('h1')==1,(f,'h1');assert p.tags.count('main')==1,(f,'main')
  assert len(set(p.ids))==len(p.ids),(f,[k for k,n in Counter(p.ids).items() if n>1])
  assert p.meta['robots'].startswith('index,follow' if production else 'noindex,follow')
@@ -58,6 +60,6 @@ for f,p in pages.items():
   if '#' in href and target in pages:assert href.split('#')[-1] in pages[target].ids,(f,href)
 if production:
  document=ET.parse(root/'sitemap.xml')
- assert len(document.getroot())==12
+ assert len(document.getroot())==14
  assert 'Sitemap:' in (root/'robots.txt').read_text()
-print('PASS: 12 pages, heading structure, assets, internal links, metadata and language alternates')
+print('PASS: 14 pages, heading structure, assets, internal links, metadata and language alternates')

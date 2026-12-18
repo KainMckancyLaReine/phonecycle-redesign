@@ -33,7 +33,8 @@ const pages=[
  ['sell','sell/',['Wat is mijn telefoon waard? | PhoneCycle','Kies een Apple- of Samsung-model, opslag en conditie en doorloop de telefoonwaardecheck.'],['What is my phone worth? | PhoneCycle','Choose an Apple or Samsung model, storage and condition to explore your device value.']],
  ['terms','terms/',['Algemene voorwaarden | PhoneCycle','Lees de belangrijkste informatie over verkoop, toestelconditie, verzending, controle en uitbetaling; raadpleeg de officiële voorwaarden.'],['Terms and conditions | PhoneCycle','Read information about phone sales, condition checks, shipping and payment; consult the official terms.']],
  ['privacy','privacy/',['Privacybeleid | PhoneCycle','Lees de informatie over persoonlijke gegevens, toestelgegevens en dataverwijdering; raadpleeg het officiële privacybeleid.'],['Privacy policy | PhoneCycle','Read information about personal data, device data and data erasure; consult the official privacy policy.']],
- ['credits','credits/',['Bronnen & licenties | PhoneCycle','Informatie over de gebruikte media, lettertypen en software.'],['Credits & licences | PhoneCycle','Information about the media, fonts and software.']]
+ ['credits','credits/',['Bronnen & licenties | PhoneCycle','Beveiligde toegang tot licentie-informatie.'],['Credits & licences | PhoneCycle','Restricted access to licence information.']],
+ ['attribution','attribution/',['Bronvermelding | PhoneCycle','Openbare bronvermelding voor gebruikte media, lettertypen en software.'],['Attribution | PhoneCycle','Public attribution for media, fonts and software.']]
 ];
 const escape=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=p=>new URL(p,base).href;
@@ -79,12 +80,12 @@ for(const [page,slug,nl,en] of pages)for(const lang of ['nl','en']){
 <meta name="twitter:description" content="${escape(desc)}">
 <meta name="twitter:image" content="${image}">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
-<link rel="stylesheet" href="${root}assets/site.css?v=13">
+<link rel="stylesheet" href="${root}assets/site.css?v=14">
 ${page==='home'?`<link rel="preload" as="image" href="${root}assets/device/iphone-18-pro-max-rear.webp" fetchpriority="high">`:page==='business'?`<link rel="preload" as="image" href="${root}assets/media/iphone-12-teardown-preview.webp" fetchpriority="high">`:''}
-<script defer src="${root}assets/app.js?v=13"></script>
+<script defer src="${root}assets/app.js?v=14"></script>
 ${landing?`<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>`:''}
-<script type="module" src="${root}assets/studio.js?v=13"></script>
+<script type="module" src="${root}assets/studio.js?v=14"></script>
 </head>
 <body data-page="${page}" data-lang="${lang}" data-root="${root}">
 <div id="app">${rendered}</div>
