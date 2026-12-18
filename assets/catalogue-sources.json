@@ -1,0 +1,262 @@
+{
+  "iPhone 11": {
+    "col": 0,
+    "row": 0,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/e2fb0ad2-c3b3-4fd9-b302-d819337f5e3a"
+  },
+  "iPhone 11 Pro": {
+    "col": 1,
+    "row": 0,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/418fca4b-79f5-4b1c-8ccc-58b539a732be"
+  },
+  "iPhone 11 Pro Max": {
+    "col": 2,
+    "row": 0,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/3b9b4e39-459b-4eab-905a-335b93eb74fd"
+  },
+  "iPhone 12": {
+    "col": 3,
+    "row": 0,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/ceafb013-59b8-4c9f-83c4-6d981f913264"
+  },
+  "iPhone 12 Mini": {
+    "col": 4,
+    "row": 0,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/377c3eb1-85b0-458f-9d54-b69a04a48ba2"
+  },
+  "iPhone 12 Pro": {
+    "col": 5,
+    "row": 0,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/5ae642fc-3590-4b18-a88e-f0162de53068"
+  },
+  "iPhone 12 Pro Max": {
+    "col": 6,
+    "row": 0,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/13be4102-7a98-4527-8772-f7a3bdd95db7"
+  },
+  "iPhone 13 Mini": {
+    "col": 7,
+    "row": 0,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/8c17757f-0c62-450d-9963-abacc2fec7ec"
+  },
+  "iPhone 13": {
+    "col": 0,
+    "row": 1,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/9ddbdbba-255c-48d2-b09c-7e7bac018c52"
+  },
+  "iPhone 13 Pro": {
+    "col": 1,
+    "row": 1,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/918550a3-9612-4156-b0c8-4267587ca2e4"
+  },
+  "iPhone 13 Pro Max": {
+    "col": 2,
+    "row": 1,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/6f06a50e-75eb-49a5-bc0a-f0d4316fe095"
+  },
+  "iPhone 14": {
+    "col": 3,
+    "row": 1,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/60c48970-cb21-46c1-b8ab-ed868fd537e5"
+  },
+  "iPhone 14 Plus": {
+    "col": 4,
+    "row": 1,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/2971839b-a4de-4a4e-bd53-99f8402c60c4"
+  },
+  "iPhone 14 Pro": {
+    "col": 5,
+    "row": 1,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/f05f2d7d-1f3b-41da-b6d3-2e2fe5302dac"
+  },
+  "iPhone 14 Pro Max": {
+    "col": 6,
+    "row": 1,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/2eaba3d1-53a6-472f-8686-2aa8cf92a065"
+  },
+  "iPhone 15": {
+    "col": 7,
+    "row": 1,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/bbb55b62-888f-4b2d-929f-829ea97423fc"
+  },
+  "iPhone 15 Plus": {
+    "col": 0,
+    "row": 2,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/181d46a1-b265-476d-bf4a-7e37bd563a32"
+  },
+  "iPhone 15 Pro": {
+    "col": 1,
+    "row": 2,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/6cae20ec-f030-436a-9f66-30ecfa5e9fbb"
+  },
+  "iPhone 15 Pro Max": {
+    "col": 2,
+    "row": 2,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/b0361ffe-a053-46e3-bdd1-055f7ff2187b"
+  },
+  "iPhone SE 2022": {
+    "col": 3,
+    "row": 2,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/935f09bb-e8ef-429e-bae3-a83ba4aed590"
+  },
+  "iPhone SE 2020": {
+    "col": 4,
+    "row": 2,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/8e0fb711-b7cf-4f80-b23a-ae1a94f16bc0"
+  },
+  "iPhone 16": {
+    "col": 5,
+    "row": 2,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/57e5340f-7a45-4e68-be63-b244813874d2"
+  },
+  "iPhone 16e": {
+    "col": 6,
+    "row": 2,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/9db5851c-509f-4a35-83a6-116e62fe4e32"
+  },
+  "iPhone 16 Plus": {
+    "col": 7,
+    "row": 2,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/ace714fd-fe14-4570-89bf-41854a7881dd"
+  },
+  "iPhone 16 Pro": {
+    "col": 0,
+    "row": 3,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/c189c8a2-1325-4e10-8855-76aa13d033f4"
+  },
+  "iPhone 16 Pro Max": {
+    "col": 1,
+    "row": 3,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/d9afe04c-7310-4d40-a624-847aeebf2a2d"
+  },
+  "iPhone 17": {
+    "col": 2,
+    "row": 3,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/89d41af4-2551-40a3-83d2-8e5e4b548be2"
+  },
+  "iPhone 17e": {
+    "col": 3,
+    "row": 3,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/8d82fe72-8b7d-4d56-bb7f-68b1a7a6fd9a"
+  },
+  "iPhone Air": {
+    "col": 4,
+    "row": 3,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/4d4705f8-237c-40a3-b5a3-5718bf4ebdf3"
+  },
+  "iPhone 17 Pro": {
+    "col": 5,
+    "row": 3,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/9d9a6018-3eed-4681-9c9f-56794de6f299"
+  },
+  "iPhone 17 Pro Max": {
+    "col": 6,
+    "row": 3,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/32c41559-7621-40d5-9bca-4585b3428595"
+  },
+  "iPhone 18 Pro": {
+    "col": 7,
+    "row": 3,
+    "source": "https://friendly-pony-674.eu-west-1.convex.cloud/api/storage/68bf5df8-6fc7-40bc-b849-693aeb1e8bf9"
+  },
+  "Galaxy S21": {
+    "col": 0,
+    "row": 4,
+    "source": "https://www.tonerpartners.hu/userdata/products/710/1551102_0b.jpg"
+  },
+  "Galaxy S21 Ultra": {
+    "col": 1,
+    "row": 4,
+    "source": "https://media.extra.com/s/aurora/100230259_800/Samsung-Galaxy-S21-Ultra%2C-5G%2C-256GB%2CPhantom-Black?locale=en-GB%2Cen-%2A%2C%2A"
+  },
+  "Galaxy S22": {
+    "col": 2,
+    "row": 4,
+    "source": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s22-5g.jpg"
+  },
+  "Galaxy S22 Ultra": {
+    "col": 3,
+    "row": 4,
+    "source": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s22-ultra-5g.jpg"
+  },
+  "Galaxy S23": {
+    "col": 4,
+    "row": 4,
+    "source": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s23-5g.jpg"
+  },
+  "Galaxy S23 Plus": {
+    "col": 5,
+    "row": 4,
+    "source": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s23-plus-5g.jpg"
+  },
+  "Galaxy S23 Ultra": {
+    "col": 6,
+    "row": 4,
+    "source": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s23-ultra-5g.jpg"
+  },
+  "Galaxy S24": {
+    "col": 7,
+    "row": 4,
+    "source": "https://www.telia.fi/yrityksille/kauppa/_assets/Products/Devices/Product/Samsung/Samsung%20Galaxy%20S24%205G/sm-s921_galaxys24_front_onyxblack_231110.png"
+  },
+  "Galaxy S24 Plus": {
+    "col": 0,
+    "row": 5,
+    "source": "https://cdn.beebom.com/mobile/samsung-galaxy-s24-plus-front-and-back-1.png"
+  },
+  "Galaxy S24 Ultra": {
+    "col": 1,
+    "row": 5,
+    "source": "https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/176/17684/17684373.jpg"
+  },
+  "Galaxy S25": {
+    "col": 2,
+    "row": 5,
+    "source": "https://res.cloudinary.com/telia-pim/image/upload/v1737108288/pood/samsung/nutitelefonid/galaxy-s25/helesinine/128-gb/sm-s931blbdeue/samsung-galaxy-s25-nutitelefon-helesinine-eest-tagant-koos.png"
+  },
+  "Galaxy S25 Plus": {
+    "col": 3,
+    "row": 5,
+    "source": "https://de2kqc9pq55cj.cloudfront.net/_img_productos/samsung-s25-plus-5g-12-512gb-icy-blue-foto1.jpg"
+  },
+  "Galaxy S25 Ultra": {
+    "col": 4,
+    "row": 5,
+    "source": "https://www.softbank.jp/online-shop/set/data/special/products/lineup/samsung-galaxy/img/samsung-galaxy-s25-ultra.png"
+  },
+  "Galaxy Z Flip 5": {
+    "col": 5,
+    "row": 5,
+    "source": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-flip5.jpg"
+  },
+  "Galaxy Z Flip 6": {
+    "col": 6,
+    "row": 5,
+    "source": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-flip6.jpg"
+  },
+  "Galaxy Z Fold 5": {
+    "col": 7,
+    "row": 5,
+    "source": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-fold5.jpg"
+  },
+  "Galaxy Z Fold 6": {
+    "col": 0,
+    "row": 6,
+    "source": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-fold6.jpg"
+  },
+  "Galaxy A54": {
+    "col": 1,
+    "row": 6,
+    "source": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a54.jpg"
+  },
+  "Galaxy A55": {
+    "col": 2,
+    "row": 6,
+    "source": "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a55.jpg"
+  },
+  "iPhone 18 Pro Max": {
+    "col": 3,
+    "row": 6,
+    "source": "https://media2.nbb-cdn.de/images/products/iPhone_18_Pro_Max_Burgundy_2-up_Screen__USEN.png"
+  }
+}

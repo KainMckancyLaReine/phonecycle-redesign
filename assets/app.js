@@ -107,15 +107,40 @@
         ]
     ];
     const navigation = ()=>'<div id="progress-line"></div><a class="skip" href="#main">' + t('Direct naar inhoud', 'Skip to content') + '</a><div class="nav-shell"><nav class="nav" aria-label="' + t('Hoofdnavigatie', 'Main navigation') + '"><a href="' + path('home') + '" aria-label="PhoneCycle Home">' + logo + '</a><div class="nav-links"><a class="' + (page === 'home' ? 'active' : '') + '" href="' + path('home') + '">Home</a><a href="' + (page === 'business' ? path('business') : path('home')) + '#how-it-works">' + t('Hoe het werkt', 'How it works') + '</a><a href="' + path('home') + '#about">' + t('Over ons', 'About us') + '</a><a class="' + (page === 'business' ? 'active' : '') + '" href="' + path('business') + '">' + t('Voor bedrijven', 'For businesses') + '</a></div><div class="nav-right"><a class="language" href="' + path(page, !en) + '" aria-label="' + t('English', 'Nederlands') + '">' + (en ? 'EN / NL' : 'NL / EN') + '</a><span class="desktop-cta">' + btn(sellLabel, path('sell'), 'teal') + '</span><button class="menu-button" aria-label="' + t('Menu openen', 'Open menu') + '" aria-expanded="false" aria-controls="mobile-menu">' + svgIcon('menu') + '</button></div></nav><div class="mobile-menu" id="mobile-menu"><a href="' + path('home') + '">Home</a><a href="' + path('home') + '#how-it-works">' + t('Hoe het werkt', 'How it works') + '</a><a href="' + path('home') + '#about">' + t('Over ons', 'About us') + '</a><a href="' + path('business') + '">' + t('Voor bedrijven', 'For businesses') + '</a>' + btn(sellLabel, path('sell'), 'teal') + '</div></div>';
-    const footer = ()=>'<footer class="footer"><div class="wrap"><div class="footer-grid"><div><a href="' + path('home') + '">' + logo + '</a><p>' + t('Geef je smartphone een tweede leven. Eenvoudig verkopen, snel betaald.', 'Give your smartphone a second life. Sell simply and get paid quickly.') + '</p></div><div><h4>' + t('Verkopen', 'Sell') + '</h4><div class="footer-links"><a href="' + path('home') + '#how-it-works">' + t('Hoe het werkt', 'How it works') + '</a><a href="' + path('sell') + '">' + sellLabel + '</a><a href="mailto:info@phonecycle.com">Contact</a></div></div><div><h4>' + t('Bedrijf', 'Company') + '</h4><div class="footer-links"><a href="' + path('home') + '#about">' + t('Over ons', 'About us') + '</a><a href="' + path('business') + '">' + t('Voor bedrijven', 'For businesses') + '</a><a href="' + path('terms') + '">' + t('Algemene voorwaarden', 'Terms & conditions') + '</a><a href="' + path('privacy') + '">Privacy</a></div></div></div><div class="footer-end"><span>© 2026 PhoneCycle · ' + t('Onafhankelijk ontwerpconcept door KM-DEV', 'Independent design concept by KM-DEV') + '</span><a href="' + official('home') + '">' + t('Naar de officiële website', 'Go to the official website') + '</a><a href="' + path(page, !en) + '">' + (en ? 'Nederlands' : 'English') + '</a></div></div></footer>';
+    const footer = ()=>'<footer class="footer"><div class="wrap"><div class="footer-grid"><div><a href="' + path('home') + '">' + logo + '</a><p>' + t('Maak geld van je oude telefoon. Eerlijk, snel en gratis verzonden.', 'Turn your old phone into money. Fair, fast and free shipping.') + '</p></div><div><h4>' + t('Verkopen', 'Sell') + '</h4><div class="footer-links"><a href="' + path('home') + '#how-it-works">' + t('Hoe het werkt', 'How it works') + '</a><a href="' + path('sell') + '">' + sellLabel + '</a><a href="mailto:info@phonecycle.com">Contact</a></div></div><div><h4>' + t('Bedrijf', 'Company') + '</h4><div class="footer-links"><a href="' + path('home') + '#about">' + t('Over ons', 'About us') + '</a><a href="' + path('business') + '">' + t('Voor bedrijven', 'For businesses') + '</a><a href="' + path('terms') + '">' + t('Algemene voorwaarden', 'Terms & conditions') + '</a><a href="' + path('privacy') + '">Privacy</a></div></div></div><div class="footer-end"><span>© 2026 PhoneCycle · ' + t('Onafhankelijk ontwerpconcept door KM-DEV', 'Independent design concept by KM-DEV') + '</span><a href="' + official('home') + '">' + t('Naar de officiële website', 'Go to the official website') + '</a><a href="' + path(page, !en) + '">' + (en ? 'Nederlands' : 'English') + '</a></div></div></footer>';
     const loader = '<div class="loader" aria-hidden="true"><div class="loader-inner"><div class="loader-title">' + logo + '</div><div class="loader-track"></div></div></div>';
-    const productCredit = '<span class="photo-credit">' + t('Productbeelden: ', 'Product imagery: ') + '<a href="https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/" target="_blank" rel="noopener">Apple</a> · <a href="https://www.notebooksbilliger.de/handys%2Bsmartphones/apple%2Biphone%2B18%2Bpro%2Bmax" target="_blank" rel="noopener">NBB</a></span>';
-    const modelUrl = 'https://sketchfab.com/3d-models/iphone-18-pro-max-00c7189b1cb84cc79dc4d919400f3f03';
-    const photo18 = (cls = 'flagship-photo', alt = 'iPhone 18 Pro Max')=>'<img class="' + cls + '" src="' + pictures.p18max + '" data-fallback="' + pictures.p18press + '" alt="' + alt + '" decoding="async" fetchpriority="high">';
-    const spinPanel = ()=>'<div class="spin-panel" data-model-viewer><div class="spin-stage"><div class="spin-halo"></div><div class="viewer-poster">' + photo18('viewer-photo') + '</div><iframe class="model-frame" title="iPhone 18 Pro Max · Ranguel" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="viewer-status" aria-live="polite">' + t('3D-model laden…', 'Loading 3D model…') + '</div></div><div class="spin-meta"><div><strong>iPhone 18 Pro Max</strong><span class="spin-instruction">' + svgIcon('touch') + t('Sleep om zelf te draaien', 'Drag to rotate freely') + '</span></div><a class="spin-source" href="' + modelUrl + '" target="_blank" rel="noopener">' + t('Open 3D-model', 'Open 3D model') + arrow + '</a></div><div class="model-credit"><span>' + t('Onafhankelijke 3D-visualisatie van', 'Independent 3D visualization by') + ' <a href="' + modelUrl + '" target="_blank" rel="noopener">Ranguel</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY</a></span>' + productCredit + '</div></div>';
-    const homeHero = ()=>'<header class="v3-hero"><div class="v3-hero-inner wrap"><div class="v3-hero-copy"><h1><span class="title-line"><span>' + t('Jouw telefoon.', 'Your phone.') + '</span></span><span class="title-line"><span>' + t('Meer waard.', 'Worth more.') + '</span></span></h1><p>' + t('Geef je smartphone een tweede leven en ontdek direct wat hij nog waard is.', 'Give your smartphone a second life and instantly discover its potential value.') + '</p><div class="actions">' + btn(sellLabel, path('sell')) + btn(t('Ontdek hoe', 'Discover how'), '#how-it-works', 'ghost') + '</div><div class="v3-scroll-cue"><span></span>' + t('Scroll om te ontdekken', 'Scroll to explore') + '</div></div>' + spinPanel() + '</div><div class="v3-trust wrap">' + trusts(consumerTrust) + '</div></header>';
-    const photoStory = ()=>'<section class="v3-photo-story"><div class="wrap story-inner"><div class="story-text"><h2 class="reveal">' + t('Nieuw voor een ander.<br>Waarde voor jou.', 'New to someone else.<br>Value for you.') + '</h2><p class="reveal">' + t('Waarom een telefoon laten liggen als hij een tweede bestemming kan krijgen?', 'Why leave a phone unused when it can have a second destination?') + '</p>' + btn(sellLabel, path('sell'), 'primary') + '</div><div class="story-image" data-photo-story><img src="' + pictures.p18line + '" data-fallback="' + pictures.p18press + '" alt="' + t('iPhone 18 Pro in verschillende kleuren', 'iPhone 18 Pro in multiple finishes') + '" loading="lazy" decoding="async"><span class="story-attribution">Apple Newsroom · iPhone 18 Pro</span></div></div></section>';
-    const visual = (biz = false)=>'<div class="business-photo" data-photo-story><img src="' + pictures.p18line + '" data-fallback="' + pictures.p18press + '" alt="' + t('iPhone 18 Pro in verschillende uitvoeringen', 'iPhone 18 Pro in multiple finishes') + '" decoding="async" fetchpriority="high"><span class="story-attribution">Apple Newsroom · iPhone 18 Pro</span></div>';
+    const assetDevice = root + 'assets/device/';
+    const photo18 = (cls = 'flagship-photo', alt = 'iPhone 18 Pro Max')=>'<img class="' + cls + '" src="' + assetDevice + 'iphone-18-pro-max-rear.webp" alt="' + alt + '" decoding="async" fetchpriority="high">';
+    const spinPanel = ()=>'<div class="bare-phone" data-native-phone tabindex="0" role="application" aria-label="' + t('iPhone 18 Pro Max. Sleep of gebruik de pijltjestoetsen om de telefoon te draaien.', 'iPhone 18 Pro Max. Drag or use arrow keys to rotate the phone.') + '"><div class="device-aura" aria-hidden="true"></div><div class="native-shadow"></div><div class="photo-orbit" aria-hidden="true"><div class="photo-device"><img class="device-front" src="' + assetDevice + 'iphone-18-pro-max-front.webp" alt=""><img class="device-rear" src="' + assetDevice + 'iphone-18-pro-max-rear.webp" alt=""><div class="device-side"></div></div></div><canvas class="native-canvas" aria-hidden="true"></canvas></div>';
+    const homeHero = ()=>'<header class="v3-hero"><div class="v3-hero-inner wrap"><div class="v3-hero-copy"><h1><span class="title-line"><span>' + t('Verander je oude', 'Turn your old') + '</span></span><span class="title-line"><span>' + t('telefoon in geld.', 'phone into cash.') + '</span></span></h1><p>' + t('Ontdek in enkele seconden de waarde van je telefoon. Verstuur hem kosteloos en ontvang je geld binnen 24 uur na goedkeuring. Zonder verborgen kosten.', 'Give your smartphone a second life and instantly discover its potential value.') + '</p><div class="actions">' + btn(sellLabel, path('sell')) + btn(t('Hoe het werkt', 'How it works'), '#how-it-works', 'ghost') + '</div><div class="v3-scroll-cue"><span></span>' + t('Scroll om te ontdekken', 'Scroll to explore') + '</div></div>' + spinPanel() + '</div><div class="v3-trust wrap">' + trusts(consumerTrust) + '</div></header>';
+    const orbitModels = [
+        [
+            'iPhone 15 Pro Max',
+            pictures.p15promax
+        ],
+        [
+            'iPhone 14 Pro',
+            pictures.p14pro
+        ],
+        [
+            'iPhone 15',
+            pictures.p15
+        ],
+        [
+            'iPhone 15 Pro',
+            pictures.p15pro
+        ],
+        [
+            'iPhone 14',
+            pictures.p14
+        ],
+        [
+            'iPhone 15 Plus',
+            pictures.p15plus
+        ]
+    ];
+    const orbitScene = ()=>'<div class="orbit-scene" data-orbit aria-label="' + t('Draaiende collectie van telefoons', 'Rotating collection of phones') + '"><div class="orbit-track orbit-track-a"></div><div class="orbit-track orbit-track-b"></div><div class="orbit-center"><span>' + svgIcon('cycle') + '</span></div>' + orbitModels.map(([name, src], i)=>'<a class="orbit-device" href="' + path('sell') + '?model=' + encodeURIComponent(name) + '" aria-label="' + name + '" style="--orbit-i:' + i + ';--orbit-count:' + orbitModels.length + '"><img src="' + src + '" alt="' + name + '" loading="lazy" decoding="async"></a>').join('') + '</div>';
+    const photoStory = ()=>'<section class="orbit-story"><div class="wrap orbit-layout"><div class="orbit-copy reveal"><h2>' + t('Je oude telefoon.<br>Een nieuw leven.', 'Your old phone.<br>A new life.') + '</h2><p>' + t('Telefoons die ongebruikt in een lade liggen verliezen elke maand waarde. Via het zakelijke netwerk van PhoneCycle krijgen ze een nieuwe gebruiker, en jij krijgt een eerlijke vergoeding.', 'Phones sitting unused lose value every month. Through PhoneCycle’s business network they find a new owner, and you receive a fair price.') + '</p>' + btn(sellLabel, path('sell')) + '</div>' + orbitScene() + '</div></section>';
     const modelCards = ()=>'<div class="model-strip v3-models">' + [
             [
                 'iPhone 18 Pro Max',
@@ -136,44 +161,44 @@
         ].map(([m, p], i)=>'<a class="model-card reveal" href="' + path('sell') + '?model=' + encodeURIComponent(m) + '"><div class="model-photo">' + (i === 0 ? photo18('product-image', m) : img(p, m, 'product-image')) + '</div><div class="model-name">' + m + '</div><div class="model-next">' + t('Bereken waarde', 'Calculate value') + '<span>' + arrow + '</span></div></a>').join('') + '</div>';
     const consumerSteps = [
         [
-            t('Ontdek je toestelwaarde', 'Check your device value'),
+            t('Zie wat hij waard is', 'Check your device value'),
             t('Kies merk, model en conditie. Bekijk direct een indicatie.', 'Choose the brand, model and condition for an instant estimate.'),
             t('Een paar vragen over je toestel zijn genoeg voor een vrijblijvende prijscheck.', 'Answer a few questions about your phone for a no-obligation estimate.')
         ],
         [
-            t('Accepteer je aanbod', 'Accept your offer'),
+            t('Accepteer je bod', 'Accept your offer'),
             t('Als het bod past, kies je gratis verzending of inleveren.', 'If the offer works for you, choose free shipping or drop-off.'),
             t('Na een echte aanvraag ontvang je verzendinstructies. Je kunt je telefoon ook inleveren.', 'After a real request you receive shipping instructions, or you can drop off your phone.')
         ],
         [
-            t('Wij controleren het toestel', 'We inspect your device'),
+            t('Wij controleren hem', 'We inspect your device'),
             t('Je opgegeven conditie wordt zorgvuldig gecontroleerd.', 'Your stated condition is carefully checked.'),
             t('PhoneCycle controleert of de hardware en conditie overeenkomen met de beschrijving. Bij een afwijking krijg je een nieuw voorstel.', 'PhoneCycle verifies the hardware and condition against your description. A discrepancy results in a revised offer.')
         ],
         [
-            t('Ontvang je uitbetaling', 'Receive your payment'),
+            t('Ontvang je geld', 'Receive your payment'),
             t('Na akkoord wordt de overeengekomen prijs overgemaakt.', 'After approval, the agreed amount is transferred.'),
             t('Na ontvangst, controle en akkoord volgt de betaling binnen 24 uur.', 'After receipt, inspection and approval, payment follows within 24 hours.')
         ]
     ];
     const businessSteps = [
         [
-            t('Deel je toestellijst', 'Share your device list'),
+            t('Geef je toestellen door', 'Share your device list'),
             t('Een spreadsheet, MDM-export of globale schatting is voldoende.', 'A spreadsheet, MDM export or rough estimate is enough.'),
             t('Stuur aantallen, modellen, opslag en conditie. Ophalen kan vanaf tien toestellen.', 'Provide counts, models, storage and condition. Collection starts at ten devices.')
         ],
         [
-            t('Ontvang één offerte', 'Receive one quote'),
+            t('Ontvang een vaste offerte', 'Receive one quote'),
             t('Een prijs per toestel en een totaal voor de hele partij.', 'A per-device price and total for the whole batch.'),
             t('PhoneCycle stelt een voorstel op aan de hand van de actuele marktwaarde en conditie.', 'PhoneCycle prepares an offer based on market value and condition.')
         ],
         [
-            t('Ophalen en wissen', 'Collection and erasure'),
+            t('Wij halen op en wissen', 'Collection and erasure'),
             t('De toestellen worden opgehaald, gecontroleerd en gewist.', 'Devices are collected, inspected and securely erased.'),
             t('De verwerking wordt per toestel gedocumenteerd zodat je IT-team overzicht houdt.', 'Processing is documented per device so your IT team stays informed.')
         ],
         [
-            t('Ontvang geld en rapport', 'Get paid and receive a report'),
+            t('Ontvang je geld en een rapport', 'Get paid and receive a report'),
             t('Eén betaling en documentatie voor je administratie.', 'One payment and documentation for your records.'),
             t('Na akkoord volgt een overschrijving en ontvang je het overzicht van de verwerkte toestellen.', 'Following approval you receive a transfer and device processing overview.')
         ]
@@ -212,8 +237,59 @@
         ];
         return '<div class="business-desk"><div class="desk-top"><span>' + svgIcon(i === 0 ? 'grid' : i === 1 ? 'wallet' : 'shield') + headings[i] + '</span><small>' + demo + '</small></div><div class="desk-list">' + models.map((m)=>row(m, i)).join('') + '</div><div class="desk-total"><span>' + t('42 toestellen', '42 devices') + '</span><strong>' + (i === 1 ? '€ 11.280' : i === 2 ? svgIcon('check') + t('Gereed', 'Complete') : t('3 modellen', '3 models')) + '</strong></div></div>';
     };
+    const processFacts = (biz, i)=>(biz ? [
+            [
+                t('Spreadsheet, MDM-export of schatting', 'Spreadsheet, MDM export or estimate'),
+                t('Start vanaf 10 telefoons', 'From 10 phones'),
+                t('Ook gebruikte of beschadigde toestellen', 'Used or damaged devices too'),
+                t('Vrijblijvend en kosteloos', 'Free, no obligation')
+            ],
+            [
+                t('Een duidelijke prijs per toestel', 'A clear price per device'),
+                t('Gebaseerd op marktwaarde', 'Based on market value'),
+                t('Offerte 14 dagen geldig', 'Quote valid 14 days'),
+                t('Geen extra kosten', 'No extra costs')
+            ],
+            [
+                t('Gratis ophalen bij kantoor', 'Free office collection'),
+                t('Registratie op IMEI-nummer', 'IMEI tracking'),
+                t('Professioneel en definitief wissen', 'Professional permanent erasure'),
+                t('Wisrapport voor ieder toestel', 'Erasure report per device')
+            ],
+            [
+                t('Binnen 24 uur na goedkeuring betaald', 'Paid within 24 hours of approval'),
+                t('Overzicht per toestel', 'Overview of each device'),
+                t('CO₂-cijfers voor ESG', 'CO₂ data for ESG'),
+                t('Hergebruik via zakelijk netwerk', 'Reuse through business network')
+            ]
+        ] : [
+            [
+                t('Kies merk, model en conditie', 'Choose brand, model and condition'),
+                t('Meteen een indicatie', 'Instant estimate'),
+                t('Ook beschadigde telefoons', 'Damaged phones too'),
+                t('Gratis en vrijblijvend', 'Free, no obligation')
+            ],
+            [
+                t('Gratis verzendlabel per e-mail', 'Free label by email'),
+                t('Lever in bij een pakketpunt', 'Hand over at a parcel point'),
+                t('Volg je pakket', 'Track your package'),
+                t('Bankgegevens voor betaling', 'Bank details for payout')
+            ],
+            [
+                t('Scherm en touchscreen getest', 'Screen and touchscreen tested'),
+                t('Batterijcapaciteit gecontroleerd', 'Battery capacity checked'),
+                t('Camera’s, speakers en knoppen getest', 'Cameras, speakers and buttons tested'),
+                t('Persoonlijke gegevens gewist', 'Personal data erased')
+            ],
+            [
+                t('Binnen 24 uur na goedkeuring', 'Within 24 hours of approval'),
+                t('Rechtstreeks naar je bankrekening', 'Direct bank transfer'),
+                t('Bevestiging per e-mail', 'Confirmation by email'),
+                t('Zonder verborgen kosten', 'No hidden costs')
+            ]
+        ])[i];
     const stepVisual = (i, biz)=>biz ? businessDesk(i) : i === 2 ? img(pictures.inspection, t('Telefoons worden gecontroleerd', 'Phones undergoing inspection'), 'stage-photo') : i === 3 ? img(pictures.payout, t('Telefoon in gebruik', 'Phone in use'), 'stage-photo') : '<div class="mini-preview"><div class="mini-row"><strong>' + t(i === 0 ? 'Toestellen' : 'Verzendoptie', i === 0 ? 'Devices' : 'Shipping option') + '</strong><span>' + svgIcon('check') + '</span></div><div class="mini-row">' + img(pictures.p15pro, 'iPhone 15 Pro', '') + '<strong>' + (biz ? '50 × Smartphones' : 'iPhone 15 Pro') + '</strong><span>' + svgIcon('right') + '</span></div><div class="mini-row">' + img(pictures.p15, 'iPhone 15', '') + '<span>' + t(i === 0 ? 'Conditie selecteren' : 'Gratis verzendlabel', i === 0 ? 'Select condition' : 'Free shipping label') + '</span><span>' + svgIcon('check') + '</span></div><div class="mini-bar"></div><span class="fake-btn">' + t('Bekijk je waarde', 'View your estimate') + '</span></div>';
-    const process = (biz = false)=>'<section id="how-it-works" class="section process-section"><div class="wrap">' + sectionHeading(t(biz ? 'Van toestellijst tot uitbetaling.' : 'In vier stappen verkocht.', biz ? 'From device list to payment.' : 'Sell in four simple steps.'), t(biz ? 'Eén partner voor het volledige proces.' : 'Van de eerste prijscheck tot het moment dat je geld ontvangt.', biz ? 'One partner for the entire process.' : 'From the first price check until your payment.')) + '<div class="process-layout reveal" data-process="' + (biz ? 'business' : 'home') + '"><div class="step-tabs" role="tablist" aria-label="' + t('Verkoopstappen', 'Selling steps') + '">' + (biz ? businessSteps : consumerSteps).map(([h, d], i)=>'<button role="tab" id="step-tab-' + i + '" aria-controls="step-panel" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? '0' : '-1') + '" class="step-tab" data-step="' + i + '"><span class="step-n">' + (i + 1) + '</span><span><strong>' + h + '</strong><small>' + d + '</small></span><span class="step-arrow">' + svgIcon('arrow') + '</span></button>').join('') + '</div><div class="step-display" role="tabpanel" id="step-panel" aria-labelledby="step-tab-0"></div></div></div></section>';
+    const process = (biz = false)=>'<section id="how-it-works" class="section process-section"><div class="wrap">' + sectionHeading(t(biz ? 'In 4 stappen van toestellijst tot uitbetaling.' : 'In 4 stappen geld voor je telefoon.', biz ? 'From device list to payment.' : 'Sell in four simple steps.'), t(biz ? 'Eén partner voor het volledige proces.' : 'Van de eerste prijscheck tot het moment dat je geld ontvangt.', biz ? 'One partner for the entire process.' : 'From the first price check until your payment.')) + '<div class="process-layout reveal" data-process="' + (biz ? 'business' : 'home') + '"><div class="step-tabs" role="tablist" aria-label="' + t('Verkoopstappen', 'Selling steps') + '">' + (biz ? businessSteps : consumerSteps).map(([h, d], i)=>'<button role="tab" id="step-tab-' + i + '" aria-controls="step-panel" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? '0' : '-1') + '" class="step-tab" data-step="' + i + '"><span class="step-n">' + (i + 1) + '</span><span><strong>' + h + '</strong><small>' + d + '</small></span><span class="step-arrow">' + svgIcon('arrow') + '</span></button>').join('') + '</div><div class="step-display" role="tabpanel" id="step-panel" aria-labelledby="step-tab-0"></div></div></div></section>';
     const feature = (symbol, h, d)=>'<article class="feature reveal"><span class="feature-icon" aria-hidden="true">' + svgIcon(symbol) + '</span><h3>' + h + '</h3><p>' + d + '</p></article>';
     const consumerFeatures = [
         [
@@ -259,7 +335,7 @@
             t('Hergebruik van toestellen en inzicht in de mogelijke milieu-impact.', 'Device reuse and insight into potential environmental impact.')
         ]
     ];
-    const about = ()=>'<section id="about" class="section editorial-about"><div class="wrap split-about"><div class="about-text reveal"><h2>' + t('Meer dan een telefoon in je la.', 'More than a phone in your drawer.') + '</h2><p>' + t('Een toestel dat je niet meer gebruikt, kan nog veel betekenen voor een ander. PhoneCycle maakt doorverkoop via een zakelijk netwerk eenvoudiger en geeft gebruikte smartphones een nieuwe bestemming.', 'A device you no longer use can still mean a lot to someone else. PhoneCycle simplifies resale through a business network, giving used smartphones a new destination.') + '</p><p>' + t('Geen gesprekken met tientallen kopers, maar één helder verkoopproces van prijscheck tot betaling.', 'No conversations with dozens of buyers, just one clear process from quote to payment.') + '</p><div class="stats-row"><div><strong>24u</strong><small>' + t('uitbetaling na goedkeuring', 'payment after approval') + '</small></div><div><strong>€ 0</strong><small>' + t('verzend- en verkoopkosten', 'shipping and selling fees') + '</small></div></div></div><div class="feature-grid editorial-features">' + consumerFeatures.map((x)=>feature(x[0], x[1], x[2])).join('') + '</div></div></section>';
+    const about = ()=>'<section id="about" class="section editorial-about"><div class="wrap split-about"><div class="about-text reveal"><h2>' + t('Je oude telefoon verdient meer dan een plekje in de la.', 'More than a phone in your drawer.') + '</h2><p>' + t('In Nederland liggen miljoenen nog werkende telefoons ongebruikt in lades. Ze verliezen waarde terwijl ze prima een nieuwe gebruiker kunnen vinden.', 'A device you no longer use can still mean a lot to someone else. PhoneCycle simplifies resale through a business network, giving used smartphones a new destination.') + '</p><p>' + t('Via PhoneCycle krijg je snel een marktconform bod, gratis verzending en betaling zonder zelf met kopers te onderhandelen. Doorverkoop verloopt via het professionele zakelijke netwerk.', 'No conversations with dozens of buyers, just one clear process from quote to payment.') + '</p><div class="stats-row"><div><strong>5 mln+</strong><small>' + t('ongebruikte telefoons in Nederland, volgens PhoneCycle', 'unused phones in the Netherlands, according to PhoneCycle') + '</small></div><div><strong>B2B</strong><small>' + t('professioneel netwerk voor doorverkoop', 'professional resale network') + '</small></div></div></div><div class="feature-grid editorial-features">' + consumerFeatures.map((x)=>feature(x[0], x[1], x[2])).join('') + '</div></div></section>';
     const impact = ()=>'<section id="impact" class="carbon-experience" data-carbon><div class="carbon-sticky"><div class="carbon-card wrap"><div class="carbon-copy"><div class="carbon-kicker">' + svgIcon('cycle') + t('De impact van hergebruik', 'The impact of reuse') + '</div><div class="carbon-number" aria-hidden="true"><span data-carbon-value>70</span><small>kg</small></div><h2>' + t('Minder CO₂.<br>Meer toekomst.', 'Less CO₂.<br>More future.') + '</h2><p>' + t('Per hergebruikte telefoon noemt PhoneCycle een indicatieve besparing van 70 kg CO₂. De werkelijke besparing hangt af van het toestel.', 'PhoneCycle estimates an indicative saving of 70 kg CO₂ per reused phone. Actual savings depend on the device.') + '</p><div class="carbon-source">' + t('Indicatie op basis van informatie van PhoneCycle.', 'Estimate based on PhoneCycle’s information.') + '</div></div><div class="carbon-art"><canvas aria-hidden="true" data-carbon-canvas></canvas><div class="carbon-fallback" aria-hidden="true"><svg viewBox="0 0 360 360" fill="none"><circle cx="180" cy="180" r="127" stroke="currentColor" opacity=".3"/><circle cx="180" cy="180" r="151" stroke="currentColor" stroke-dasharray="2 12" opacity=".5"/><path d="M92 235C75 125 213 72 268 83c-4 101-64 191-154 170m-26 24c58-55 104-102 158-165" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M134 222c14-35 42-71 76-94m-35 57c24-3 46-13 68-32" stroke="currentColor" opacity=".6"/></svg></div><div class="carbon-phase" aria-hidden="true"><span class="phase-dot"></span><span data-carbon-phase>' + t('Van toestel naar hergebruik', 'From device to reuse') + '</span></div></div></div></div></section>';
     const homeFaq = [
         [
@@ -305,10 +381,10 @@
             t('Via een zakelijke overschrijving binnen 24 uur na goedkeuring, met een overzicht van de toestellen en prijzen.', 'By business bank transfer within 24 hours of approval, with a device and price overview.')
         ]
     ];
-    const faq = (biz = false)=>'<section class="section" id="faq"><div class="wrap faq-layout"><div class="reveal"><h2>' + t(biz ? 'Zakelijke vragen.' : 'Nog iets onduidelijk?', biz ? 'Business questions.' : 'Still have questions?') + '</h2><p class="subhead">' + t('Staat je vraag er niet tussen? Neem contact op.', 'Can’t find your question? Get in touch.') + '</p><div class="actions"><a class="link-arrow" href="mailto:info@phonecycle.com">info@phonecycle.com ' + svgIcon('arrow') + '</a></div></div><div class="faq-list reveal">' + (biz ? bizFaq : homeFaq).map(([q, a])=>'<details><summary>' + q + '</summary><p>' + a + '</p></details>').join('') + '</div></div></section>';
-    const cta = (biz = false)=>'<section class="section-tight"><div class="wrap final-cta reveal"><div class="cta-orbit" aria-hidden="true"></div><h2>' + t(biz ? 'Maak ongebruikte bedrijfstelefoons weer waardevol.' : 'Klaar voor een tweede leven?', biz ? 'Unlock the value of unused business phones.' : 'Ready for a second life?') + '</h2><p>' + t(biz ? 'Vraag via PhoneCycle een voorstel aan voor je toestellijst.' : 'Start met een vrijblijvende prijsindicatie voor je telefoon.', biz ? 'Request a proposal for your device list through PhoneCycle.' : 'Start with a no-obligation estimate for your phone.') + '</p><div class="actions">' + btn(biz ? quoteLabel : sellLabel, biz ? 'mailto:info@phonecycle.com?subject=' + encodeURIComponent(t('Zakelijke offerte', 'Business quote')) : path('sell'), 'teal') + (biz ? btn(t('Eén telefoon verkopen', 'Sell one phone'), path('sell'), 'secondary') : '') + '</div></div></section>';
+    const faq = (biz = false)=>'<section class="section" id="faq"><div class="wrap faq-layout"><div class="reveal"><h2>' + t(biz ? 'Vragen van bedrijven' : 'Nog vragen?', biz ? 'Business questions.' : 'Still have questions?') + '</h2><p class="subhead">' + t('Staat je vraag er niet tussen? Neem contact op.', 'Can’t find your question? Get in touch.') + '</p><div class="actions"><a class="link-arrow" href="mailto:info@phonecycle.com">info@phonecycle.com ' + svgIcon('arrow') + '</a></div></div><div class="faq-list reveal">' + (biz ? bizFaq : homeFaq).map(([q, a])=>'<details><summary>' + q + '</summary><p>' + a + '</p></details>').join('') + '</div></div></section>';
+    const cta = (biz = false)=>'<section class="section-tight"><div class="wrap final-cta reveal"><div class="cta-orbit" aria-hidden="true"></div><h2>' + t(biz ? 'Telefoons in de la? Vraag een vaste offerte aan.' : 'Je oude telefoon is geld waard.', biz ? 'Unlock the value of unused business phones.' : 'Ready for a second life?') + '</h2><p>' + t(biz ? 'Vraag via PhoneCycle een voorstel aan voor je toestellijst.' : 'Start met een vrijblijvende prijsindicatie voor je telefoon.', biz ? 'Request a proposal for your device list through PhoneCycle.' : 'Start with a no-obligation estimate for your phone.') + '</p><div class="actions">' + btn(biz ? quoteLabel : sellLabel, biz ? 'mailto:info@phonecycle.com?subject=' + encodeURIComponent(t('Zakelijke offerte', 'Business quote')) : path('sell'), 'teal') + (biz ? btn(t('Eén telefoon verkopen', 'Sell one phone'), path('sell'), 'secondary') : '') + '</div></div></section>';
     const home = ()=>homeHero() + '<section class="section-tight products-section"><div class="wrap">' + sectionHeading(t('Wat ligt er in jouw la?', 'What’s in your drawer?'), t('Kies een populair model of ontdek andere toestellen in de verkoopflow.', 'Select a popular model or discover more devices in the selling flow.')) + modelCards() + '</div></section>' + process() + photoStory() + about() + impact() + faq() + cta();
-    const businessBenefits = ()=>'<section class="section b2b-benefits"><div class="wrap"><div class="b2b-section-title reveal"><h2>' + t('Eén partner.<br>Alles geregeld.', 'One partner.<br>Everything handled.') + '</h2><p>' + t('Bedrijfstelefoons zijn kapitaal. Wij maken waarde, veilige verwerking en aantoonbaar hergebruik overzichtelijk voor jouw organisatie.', 'Business phones are capital. We make value, secure processing and documented reuse straightforward for your organisation.') + '</p></div><div class="b2b-benefit-grid">' + businessFeatures.map((x, i)=>'<article class="b2b-benefit reveal"><div class="benefit-top">' + icon(x[0]) + '<span>' + t([
+    const businessBenefits = ()=>'<section class="section b2b-benefits"><div class="wrap"><div class="b2b-section-title reveal"><h2>' + t('Oude telefoons.<br>Drie verborgen kosten.', 'One partner.<br>Everything handled.') + '</h2><p>' + t('Afgeschreven toestellen verliezen waarde, bevatten bedrijfsgegevens en kunnen als e-waste eindigen. PhoneCycle zorgt voor terugwinning van waarde, veilige verwerking en hergebruik.', 'Business phones are capital. We make value, secure processing and documented reuse straightforward for your organisation.') + '</p></div><div class="b2b-benefit-grid">' + businessFeatures.map((x, i)=>'<article class="b2b-benefit reveal"><div class="benefit-top">' + icon(x[0]) + '<span>' + t([
                 'Financieel',
                 'Dataveiligheid',
                 'Logistiek',
@@ -324,7 +400,7 @@
                 '<svg viewBox="0 0 260 100" fill="none"><path d="M31 50h198" stroke="currentColor" stroke-dasharray="5 7" opacity=".7"/><rect x="15" y="25" width="50" height="50" rx="14" fill="currentColor" opacity=".14"/><rect x="105" y="25" width="50" height="50" rx="14" fill="currentColor" opacity=".25"/><rect x="195" y="25" width="50" height="50" rx="14" fill="currentColor" opacity=".4"/><path d="m33 50 6 6 13-13m72 7 6 6 13-13m72 7 6 6 13-13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',
                 '<svg viewBox="0 0 260 100" fill="none"><circle cx="130" cy="50" r="40" stroke="currentColor" stroke-width="1" opacity=".28"/><path d="M130 10a40 40 0 0 1 36 58m-36 22a40 40 0 0 1-36-58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="m162 55 4 14 13-6m-80-18-5-13-13 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M107 67c4-26 29-34 47-33-2 23-19 39-41 34m-4 10 38-37" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
             ][i] + '</div><h3>' + x[1] + '</h3><p>' + x[2] + '</p></article>').join('') + '</div></div></section>';
-    const business = ()=>'<header class="b2b-hero"><div class="wrap b2b-hero-grid"><div class="b2b-copy"><div class="b2b-kicker"><span></span>' + t('PhoneCycle voor bedrijven', 'PhoneCycle for business') + '</div><h1><span class="title-line"><span>' + t('Van oude', 'From old') + '</span></span><span class="title-line"><span>' + t('bedrijfstelefoons.', 'business phones.') + '</span></span><span class="title-line b2b-accent"><span>' + t('Naar nieuw budget.', 'To new budget.') + '</span></span></h1><p>' + t('Verkoop je complete toestelpartij in één keer. Wij halen de telefoons gratis op, wissen ze veilig en betalen je na goedkeuring uit.', 'Sell your entire device fleet at once. We collect the phones for free, erase them securely and pay you after approval.') + '</p><div class="actions">' + btn(quoteLabel, 'mailto:info@phonecycle.com?subject=' + encodeURIComponent(t('Zakelijke offerte', 'Business quote'))) + btn(t('Bereken je waarde', 'Calculate your value'), '#estimate', 'ghost') + '</div></div><div class="b2b-product">' + spinPanel() + '</div></div><div class="wrap b2b-trust">' + trusts(bizTrust) + '</div></header>' + businessBenefits() + process(true) + '<section class="section" id="estimate"><div class="wrap">' + sectionHeading(t('Wat is je toestelpartij waard?', 'What is your device batch worth?'), t('Pas het aantal en de gemiddelde leeftijd aan voor een voorbeeldberekening.', 'Adjust the quantity and average age for an illustrative estimate.')) + '<div class="fleet-quote reveal"><div class="fleet-controls"><div class="range-line"><label for="fleet">' + t('Aantal telefoons', 'Number of phones') + '</label><output id="fleet-count" for="fleet">50</output></div><input id="fleet" type="range" min="10" max="1000" step="10" value="50"><div class="range-limits"><span>10</span><span>1.000</span></div><strong>' + t('Hoe oud zijn de meeste?', 'How old are most devices?') + '</strong><div class="radios">' + [
+    const business = ()=>'<header class="b2b-hero"><div class="wrap b2b-hero-grid"><div class="b2b-copy"><div class="b2b-kicker"><span></span>' + t('PhoneCycle voor bedrijven', 'PhoneCycle for business') + '</div><h1><span class="title-line"><span>' + t('Neem afscheid van', 'From old') + '</span></span><span class="title-line"><span>' + t('bedrijfstelefoons.', 'business phones.') + '</span></span><span class="title-line b2b-accent"><span>' + t('Krijg ervoor betaald.', 'To new budget.') + '</span></span></h1><p>' + t('Vervang je de bedrijfstelefoons? PhoneCycle koopt de hele partij tegelijk, wist de toestellen professioneel en biedt een marktconforme prijs met een impactrapport.', 'Sell your entire device fleet at once. We collect the phones for free, erase them securely and pay you after approval.') + '</p><div class="actions">' + btn(quoteLabel, 'mailto:info@phonecycle.com?subject=' + encodeURIComponent(t('Zakelijke offerte', 'Business quote'))) + btn(t('Bereken je waarde', 'Calculate your value'), '#estimate', 'ghost') + '</div></div><div class="b2b-product">' + spinPanel() + '</div></div><div class="wrap b2b-trust">' + trusts(bizTrust) + '</div></header>' + businessBenefits() + process(true) + '<section class="section" id="estimate"><div class="wrap">' + sectionHeading(t('Wat zijn je bedrijfstelefoons waard?', 'What is your device batch worth?'), t('Pas het aantal en de gemiddelde leeftijd aan voor een voorbeeldberekening.', 'Adjust the quantity and average age for an illustrative estimate.')) + '<div class="fleet-quote reveal"><div class="fleet-controls"><div class="range-line"><label for="fleet">' + t('Aantal telefoons', 'Number of phones') + '</label><output id="fleet-count" for="fleet">50</output></div><input id="fleet" type="range" min="10" max="1000" step="10" value="50"><div class="range-limits"><span>10</span><span>1.000</span></div><strong>' + t('Hoe oud zijn de meeste?', 'How old are most devices?') + '</strong><div class="radios">' + [
             [
                 220,
                 t('Recent', 'Recent'),
@@ -340,7 +416,7 @@
                 t('Ouder', 'Older'),
                 t('3 jaar of ouder', '3 years or older')
             ]
-        ].map(([v, h, d], i)=>'<label class="choice"><input type="radio" name="age" value="' + v + '" ' + (i === 1 ? 'checked' : '') + '><strong>' + h + '</strong><small>' + d + '</small></label>').join('') + '</div></div><div class="fleet-result"><span class="label">' + t('Voorbeeldwaarde · geen echt bod', 'Example value · not a real offer') + '</span><output id="fleet-value">' + money(5500) + '</output><div class="co2" id="fleet-carbon"></div><p>' + t('Een definitieve offerte vereist model, opslag en werkelijke conditie van ieder toestel.', 'A final quote requires the model, storage and actual condition of each device.') + '</p>' + btn(quoteLabel, 'mailto:info@phonecycle.com?subject=' + encodeURIComponent(t('Zakelijke offerte', 'Business quote')), 'primary') + '</div></div></div></section><section class="section-tight"><div class="wrap">' + sectionHeading(t('Voor ieder team.', 'For every team.'), t('Van IT-beheer tot inkoop en duurzaamheidsrapportage.', 'From IT management to procurement and sustainability reporting.')) + '<div class="team-grid">' + [
+        ].map(([v, h, d], i)=>'<label class="choice"><input type="radio" name="age" value="' + v + '" ' + (i === 1 ? 'checked' : '') + '><strong>' + h + '</strong><small>' + d + '</small></label>').join('') + '</div></div><div class="fleet-result"><span class="label">' + t('Voorbeeldwaarde · geen echt bod', 'Example value · not a real offer') + '</span><output id="fleet-value">' + money(5500) + '</output><div class="co2" id="fleet-carbon"></div><p>' + t('Een definitieve offerte vereist model, opslag en werkelijke conditie van ieder toestel.', 'A final quote requires the model, storage and actual condition of each device.') + '</p>' + btn(quoteLabel, 'mailto:info@phonecycle.com?subject=' + encodeURIComponent(t('Zakelijke offerte', 'Business quote')), 'primary') + '</div></div></div></section><section class="section-tight"><div class="wrap">' + sectionHeading(t('Voor teams die telefoons beheren', 'For every team.'), t('Van IT-beheer tot inkoop en duurzaamheidsrapportage.', 'From IT management to procurement and sustainability reporting.')) + '<div class="team-grid">' + [
             [
                 'grid',
                 t('IT & werkplek', 'IT & workplace'),
@@ -837,6 +913,220 @@
             ]
         }
     ];
+    const catalogPhotoPositions = {
+        "iPhone 11": [
+            0,
+            0
+        ],
+        "iPhone 11 Pro": [
+            1,
+            0
+        ],
+        "iPhone 11 Pro Max": [
+            2,
+            0
+        ],
+        "iPhone 12": [
+            3,
+            0
+        ],
+        "iPhone 12 Mini": [
+            4,
+            0
+        ],
+        "iPhone 12 Pro": [
+            5,
+            0
+        ],
+        "iPhone 12 Pro Max": [
+            6,
+            0
+        ],
+        "iPhone 13 Mini": [
+            7,
+            0
+        ],
+        "iPhone 13": [
+            0,
+            1
+        ],
+        "iPhone 13 Pro": [
+            1,
+            1
+        ],
+        "iPhone 13 Pro Max": [
+            2,
+            1
+        ],
+        "iPhone 14": [
+            3,
+            1
+        ],
+        "iPhone 14 Plus": [
+            4,
+            1
+        ],
+        "iPhone 14 Pro": [
+            5,
+            1
+        ],
+        "iPhone 14 Pro Max": [
+            6,
+            1
+        ],
+        "iPhone 15": [
+            7,
+            1
+        ],
+        "iPhone 15 Plus": [
+            0,
+            2
+        ],
+        "iPhone 15 Pro": [
+            1,
+            2
+        ],
+        "iPhone 15 Pro Max": [
+            2,
+            2
+        ],
+        "iPhone SE 2022": [
+            3,
+            2
+        ],
+        "iPhone SE 2020": [
+            4,
+            2
+        ],
+        "iPhone 16": [
+            5,
+            2
+        ],
+        "iPhone 16e": [
+            6,
+            2
+        ],
+        "iPhone 16 Plus": [
+            7,
+            2
+        ],
+        "iPhone 16 Pro": [
+            0,
+            3
+        ],
+        "iPhone 16 Pro Max": [
+            1,
+            3
+        ],
+        "iPhone 17": [
+            2,
+            3
+        ],
+        "iPhone 17e": [
+            3,
+            3
+        ],
+        "iPhone Air": [
+            4,
+            3
+        ],
+        "iPhone 17 Pro": [
+            5,
+            3
+        ],
+        "iPhone 17 Pro Max": [
+            6,
+            3
+        ],
+        "iPhone 18 Pro": [
+            7,
+            3
+        ],
+        "Galaxy S21": [
+            0,
+            4
+        ],
+        "Galaxy S21 Ultra": [
+            1,
+            4
+        ],
+        "Galaxy S22": [
+            2,
+            4
+        ],
+        "Galaxy S22 Ultra": [
+            3,
+            4
+        ],
+        "Galaxy S23": [
+            4,
+            4
+        ],
+        "Galaxy S23 Plus": [
+            5,
+            4
+        ],
+        "Galaxy S23 Ultra": [
+            6,
+            4
+        ],
+        "Galaxy S24": [
+            7,
+            4
+        ],
+        "Galaxy S24 Plus": [
+            0,
+            5
+        ],
+        "Galaxy S24 Ultra": [
+            1,
+            5
+        ],
+        "Galaxy S25": [
+            2,
+            5
+        ],
+        "Galaxy S25 Plus": [
+            3,
+            5
+        ],
+        "Galaxy S25 Ultra": [
+            4,
+            5
+        ],
+        "Galaxy Z Flip 5": [
+            5,
+            5
+        ],
+        "Galaxy Z Flip 6": [
+            6,
+            5
+        ],
+        "Galaxy Z Fold 5": [
+            7,
+            5
+        ],
+        "Galaxy Z Fold 6": [
+            0,
+            6
+        ],
+        "Galaxy A54": [
+            1,
+            6
+        ],
+        "Galaxy A55": [
+            2,
+            6
+        ],
+        "iPhone 18 Pro Max": [
+            3,
+            6
+        ]
+    };
+    const photoTile = (name)=>{
+        const pos = catalogPhotoPositions[name];
+        return pos ? '<span class="model-photo-sprite" role="img" aria-label="' + esc(name) + '" style="--col:' + pos[0] + ';--row:' + pos[1] + '"></span>' : '';
+    };
     let answers = {};
     let current = 0;
     let done = false;
@@ -1001,7 +1291,7 @@
     const title = (h, p = '')=>'<h2 tabindex="-1" id="question-title">' + h + '</h2>' + (p ? '<p>' + p + '</p>' : '');
     const choice = (key, opt, extra = '')=>'<label class="choice ' + extra + '"><input type="radio" name="' + esc(key) + '" value="' + esc(opt[0]) + '" ' + (answers[key] === opt[0] ? 'checked' : '') + '><strong>' + esc(opt[1]) + '</strong>' + (opt[2] ? '<small>' + esc(opt[2]) + '</small>' : '') + '</label>';
     const choices = (key, opts, one = false)=>'<div class="options-grid ' + (one ? 'one' : '') + '">' + opts.map((o)=>choice(key, o)).join('') + '</div>';
-    const modelChoices = ()=>'<div class="search-wrap"><input id="model-search" type="search" placeholder="' + t('Zoek je model…', 'Search your model…') + '" aria-label="' + t('Zoek je model', 'Search model') + '"></div><div class="options-grid models" id="model-list">' + (answers.brand === 'Samsung' ? samsung : iphones).map((m)=>'<label class="choice model-option" data-model="' + esc(m.name.toLowerCase()) + '"><input type="radio" name="model" value="' + esc(m.name) + '" ' + (answers.model === m.name ? 'checked' : '') + '>' + (m.photo ? img(m.photo, m.name, '') : '<span class="model-placeholder" aria-hidden="true"></span>') + '<strong>' + esc(m.name) + '</strong></label>').join('') + '</div><p id="no-model" hidden>' + t('Geen model gevonden. Probeer een andere zoekterm.', 'No model found. Try another search term.') + '</p>';
+    const modelChoices = ()=>'<div class="search-wrap"><input id="model-search" type="search" placeholder="' + t('Zoek je model…', 'Search your model…') + '" aria-label="' + t('Zoek je model', 'Search model') + '"></div><div class="options-grid models" id="model-list">' + (answers.brand === 'Samsung' ? samsung : iphones).map((m)=>'<label class="choice model-option" data-model="' + esc(m.name.toLowerCase()) + '"><input type="radio" name="model" value="' + esc(m.name) + '" ' + (answers.model === m.name ? 'checked' : '') + '>' + photoTile(m.name) + '<strong>' + esc(m.name) + '</strong></label>').join('') + '</div><p id="no-model" hidden>' + t('Geen model gevonden. Probeer een andere zoekterm.', 'No model found. Try another search term.') + '</p>';
     const optionLabel = (k, v)=>{
         const map = {
             screenDamage,
@@ -1071,7 +1361,7 @@
                         'Samsung',
                         'phone'
                     ]
-                ].map(([v, h, s])=>'<label class="choice brand-choice"><input type="radio" name="brand" value="' + v + '" ' + (answers.brand === v ? 'checked' : '') + '><span class="brand-symbol">' + svgIcon(s) + '</span><strong>' + h + '</strong></label>').join('') + '</div>';
+                ].map(([v, h, s])=>'<label class="choice brand-choice"><input type="radio" name="brand" value="' + v + '" ' + (answers.brand === v ? 'checked' : '') + '><span class="brand-symbol">' + '<img src="' + assetDevice + (v === 'Apple' ? 'apple.png' : 'samsung.svg') + '" alt="' + h + '" decoding="async">' + '</span><strong>' + h + '</strong></label>').join('') + '</div>';
             case 'model':
                 return title(t('Welk model heb je?', 'Which model do you have?'), t('Zoek of selecteer je toestel.', 'Search or select your device.')) + modelChoices();
             case 'storage':
@@ -1136,7 +1426,7 @@
         const model = selectedModel();
         if (preview) {
             preview.hidden = !model;
-            preview.innerHTML = model?.photo ? img(model.photo, model.name, 'aside-device-image') : model ? '<span class="aside-phone-outline">' + svgIcon('phone') + '</span>' : '';
+            preview.innerHTML = model ? photoTile(model.name) : '';
         }
         document.querySelector('#aside-model').textContent = answers.model ? answers.model + (answers.storage ? ' · ' + gb(answers.storage) : '') : t('Selecteer een toestel', 'Select a device');
     }
@@ -1219,8 +1509,11 @@
     }
     function initWizard() {
         const candidate = new URLSearchParams(location.search).get('model');
-        if (candidate && iphones.some((m)=>m.name === candidate)) {
-            answers.brand = 'Apple';
+        if (candidate && [
+            ...iphones,
+            ...samsung
+        ].some((m)=>m.name === candidate)) {
+            answers.brand = iphones.some((m)=>m.name === candidate) ? 'Apple' : 'Samsung';
             answers.model = candidate;
             current = 2;
         }
@@ -1297,6 +1590,18 @@
             [
                 t('Uitbetaling en eigendom', 'Payment and ownership'),
                 t('Betaling, annulering, retourzending en eigendomsoverdracht worden afgehandeld via de echte PhoneCycle-omgeving.', 'Payment, cancellation, returns and transfer of ownership are handled through the real PhoneCycle service.')
+            ],
+            [
+                t('Eigendom, accounts en verzending', 'Ownership, accounts and shipping'),
+                t('Verkoop uitsluitend een eigen toestel dat niet geblokkeerd of gefinancierd is. Verwijder activeringssloten en simkaarten; volg de officiële verzendtermijn van 14 dagen.', 'Only sell a device you own that is not blocked or subject to financing. Remove activation locks and SIM cards; follow the official 14-day shipping period.')
+            ],
+            [
+                t('Controle, retour en klachten', 'Inspection, returns and complaints'),
+                t('Bij afwijkingen volgt een aangepast voorstel of gratis retour volgens de officiële voorwaarden. Contact: info@phonecycle.com.', 'If the condition differs, a revised proposal or free return follows under the official terms. Contact info@phonecycle.com.')
+            ],
+            [
+                t('Aansprakelijkheid en toepasselijk recht', 'Liability and applicable law'),
+                t('Lees de actuele officiële voorwaarden voor de volledige bepalingen over aansprakelijkheid, Nederlands recht en geschillen.', 'Read the current official terms for the full provisions on liability, Dutch law and disputes.')
             ]
         ] : [
             [
@@ -1310,6 +1615,14 @@
             [
                 t('De officiële dienst', 'The official service'),
                 t('PhoneCycle heeft een eigen privacybeleid over gegevens bij verkoop, verzending, controle, betaling, bewaartermijnen en je rechten. Gebruik de officiële pagina voor de volledige actuele informatie.', 'PhoneCycle has its own privacy policy covering data for sales, shipping, inspection, payment, retention and your rights. See the official page for complete current information.')
+            ],
+            [
+                t('Bewaartermijn en rechten', 'Retention and rights'),
+                t('De officiële dienst vermeldt een bewaartermijn van zeven jaar voor verkoopadministratie en beschrijft rechten op inzage, correctie, verwijdering en bezwaar. Raadpleeg de officiële tekst voor de precieze grondslagen.', 'The official service states a seven-year retention period for sales administration and describes access, correction, erasure and objection rights. See its official text for precise legal bases.')
+            ],
+            [
+                t('Gegevens op het toestel', 'Data on the device'),
+                t('Maak een back-up en reset het toestel voordat je het verstuurt. PhoneCycle beschrijft professioneel wissen in zijn officiële beleid.', 'Back up and reset your phone before sending it. PhoneCycle describes professional erasure in its official policy.')
             ]
         ];
         return '<section class="page-head"><div class="wrap"><div class="eyebrow">' + t('Juridische informatie', 'Legal information') + '</div><h1>' + h + '</h1><p class="subhead">' + t('Dit is een onafhankelijke KM-DEV ontwerpdemonstratie, geen officiële verkoopomgeving.', 'This is an independent KM-DEV design demonstration, not an official selling service.') + '</p></div></section><div class="wrap"><article class="legal"><div class="official"><h3>' + t('Lees de officiële versie', 'Read the official version') + '</h3><p>' + t('De voorwaarden en het beleid op phonecycle.nl zijn leidend voor echte transacties. Onderstaande informatie is uitsluitend een samenvattende demo.', 'The terms and policy on phonecycle.nl govern actual transactions. The information below is a demonstration summary only.') + '</p>' + btn(t('Officiële pagina openen', 'Open official page'), official(page), 'teal') + '</div>' + topics.map(([h, p])=>'<h2>' + h + '</h2><p>' + p + '</p>').join('') + '<div class="actions">' + btn(t('Terug naar home', 'Back to home'), path('home'), 'secondary') + '</div></article></div>';
@@ -1352,10 +1665,10 @@
         updateScroll();
         let seen = false;
         try {
-            seen = sessionStorage.getItem('pc-intro-v4') === 'yes';
-            sessionStorage.setItem('pc-intro-v4', 'yes');
+            seen = sessionStorage.getItem('pc-intro-v5') === 'yes';
+            sessionStorage.setItem('pc-intro-v5', 'yes');
         } catch  {}
-        setTimeout(()=>document.querySelector('.loader')?.classList.add('done'), seen ? 70 : 1200);
+        setTimeout(()=>document.querySelector('.loader')?.classList.add('done'), seen ? 0 : 340);
         document.querySelectorAll('[data-parallax]').forEach((v)=>{
             if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 v.addEventListener('pointermove', (e)=>{
@@ -1383,7 +1696,7 @@
                 });
                 panel.setAttribute('aria-labelledby', tabs[index].id);
                 panel.dataset.activeStep = String(index);
-                panel.innerHTML = '<div class="stage-art">' + stepVisual(index, biz) + '</div><div class="stage-copy"><h3>' + steps[index][0] + '</h3><p>' + steps[index][2] + '</p><div class="actions">' + btn(biz ? quoteLabel : sellLabel, biz ? 'mailto:info@phonecycle.com' : path('sell'), 'teal') + '</div></div>';
+                panel.innerHTML = '<div class="stage-art">' + stepVisual(index, biz) + '</div><div class="stage-copy"><h3>' + steps[index][0] + '</h3><p>' + steps[index][2] + '</p><ul class="process-facts">' + processFacts(biz, index).map((x)=>'<li>' + svgIcon('check') + x + '</li>').join('') + '</ul><div class="actions">' + btn(biz ? quoteLabel : sellLabel, biz ? 'mailto:info@phonecycle.com' : path('sell'), 'teal') + '</div></div>';
                 if (focus) tabs[index].focus();
             };
             tabs.forEach((tab, i)=>{
