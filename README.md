@@ -57,3 +57,10 @@ Select Settings > Pages > Deploy from a branch, branch main, folder / (root). Al
 - Every route has initial, readable HTML content, unique title/description, canonical URL, reciprocal Dutch/English alternates, Open Graph/Twitter metadata, and WebSite/WebPage structured data. The demo remains deliberately noindex,follow. Never publish a competing indexed copy of the official site.
 - Build: `node scripts/build.mjs` (Node 24) regenerates all ten preview pages, JS and combined CSS. For the authorized official domain only: `node scripts/build.mjs --production --base=https://phonecycle.nl/ --out=/tmp/phonecycle-production` produces crawlable HTML, robots.txt and bilingual sitemap.xml. Confirm official URLs, content, asset permissions, actual backend, legal policy and canonical host before production deployment or Search Console submission. Price and business estimates remain illustrative.
 - Story image: Aaditya Ailawadhi, Unsplash, https://unsplash.com/photos/person-holding-black-iphone-7-edqDGc4joDo (Unsplash license). Process photos and original brand assets from phonecycle.nl; see pre-existing product-source manifest.
+
+## V7 — connected workflow and BotCycle
+- The flagship card and model picker use the actual two-up front/rear product photo (same source as the V5 rear texture), cropped and optimized locally as WebP.
+- Hero rotation is slow and automatic, with drag, keyboard controls, a pause/play control and a temporary delay after manual rotation; hidden tabs/offscreen devices stop rendering. Reduced motion starts paused.
+- New responsive mobile navigation uses an animated rounded overlay, animated icon, scrim, keyboard focus containment, Escape handling and a direct selling CTA.
+- Consumer and business steps use task-specific icon nodes, moving connector and selected-panel transitions. Manual selection preserves readable content.
+- BotCycle is a bilingual local rule-based assistant, not a live operator or generative AI backend. It answers supported questions, suggests relevant pages and directs unknown or order-specific inquiries to official PhoneCycle support. No messages or personal data are transmitted or stored.

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>PhoneCycle – responsive QA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6eeef;color:#143a46;font:15px system-ui,sans-serif;min-height:100vh;display:grid;grid-template-rows:auto 1fr}
+header{padding:10px 20px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;background:#fff;border-bottom:1px solid #d5e0e0}
+label{display:flex;align-items:center;gap:7px}select{font:inherit;padding:5px 8px;border:1px solid #c0d3d5;border-radius:6px;color:#143a46;background:#fff}
+main{width:100%;display:flex;justify-content:center;align-items:flex-start;padding:12px;overflow:auto}
+iframe{width:390px;height:calc(100vh - 84px);max-height:852px;border:0;background:#fff;border-radius:15px;box-shadow:0 12px 45px #143a4630;flex-shrink:0}
+</style>
+</head>
+<body><header><strong>Responsive QA</strong><label>Breedte <select id="width"><option value="320">320 px</option><option value="360">360 px</option><option value="390" selected>390 px</option><option value="430">430 px</option><option value="768">768 px</option><option value="1024">1024 px</option></select></label><label>Pagina <select id="route"><option value="../">Home</option><option value="../for-businesses/">Bedrijven</option><option value="../sell/">Verkoopwizard</option><option value="../en/">English</option><option value="../privacy/">Privacy</option><option value="../terms/">Voorwaarden</option></select></label></header><main><iframe id="preview" title="PhoneCycle responsive preview" src="../"></iframe></main><script>const frame=document.getElementById('preview');document.getElementById('width').addEventListener('change',e=>frame.style.width=e.target.value+'px');document.getElementById('route').addEventListener('change',e=>frame.src=e.target.value+'?qa=7');</script></body>
+</html>

@@ -13,21 +13,36 @@ async function nativePhones(){
  for(const host of hosts){
   const photo=host.querySelector<HTMLElement>('.photo-device')!,canvas=host.querySelector<HTMLCanvasElement>('canvas')!;
   const front=host.querySelector<HTMLImageElement>('.device-front')!,rear=host.querySelector<HTMLImageElement>('.device-rear')!;
-  let yaw=Math.PI-.32,pitch=.075,targetYaw=yaw,targetPitch=pitch,active=false,lastX=0,lastY=0,raf=0,visible=true;
+  let yaw=Math.PI-.32,pitch=.075,targetYaw=yaw,targetPitch=pitch,active=false,lastX=0,lastY=0,raf=0,visible=true,lastFrame=0,resumeAt=0,paused=reduced;
   let renderer:any,scene:any,camera:any,phone:any,resize3d:()=>void=()=>{};
-  const update=()=>{yaw+=(targetYaw-yaw)*(reduced?1:.18);pitch+=(targetPitch-pitch)*(reduced?1:.18);
+  const control=host.querySelector<HTMLButtonElement>('.rotation-control')!;
+  const updateControl=()=>{control.setAttribute('aria-pressed',String(paused));control.setAttribute('aria-label',paused?msg('Automatisch draaien starten','Start automatic rotation'):msg('Automatisch draaien pauzeren','Pause automatic rotation'));control.innerHTML=paused?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 19 12 8 19V5Z"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>';};
+  updateControl();
+  const update=(now:number)=>{
+   raf=0;if(!visible||document.hidden){lastFrame=0;return;}
+   const dt=lastFrame?Math.min(.05,(now-lastFrame)/1000):0;lastFrame=now;
+   const auto=!paused&&!active&&now>=resumeAt;
+   if(auto){targetYaw-=dt*.235;targetPitch+=(.075-targetPitch)*.025}
+   const ease=reduced?1:1-Math.pow(.82,Math.max(1,dt*60));
+   yaw+=(targetYaw-yaw)*ease;pitch+=(targetPitch-pitch)*ease;
+   // Keep angles numerically stable during long sessions.
+   if(Math.abs(yaw)>Math.PI*4){const turns=Math.trunc(yaw/(Math.PI*2))*Math.PI*2;yaw-=turns;targetYaw-=turns}
    photo.style.transform='rotateX('+(-pitch)+'rad) rotateY('+yaw+'rad)';
    if(phone&&renderer){phone.rotation.set(pitch,yaw,0,'YXZ');renderer.render(scene,camera)}
    const moving=Math.abs(targetYaw-yaw)+Math.abs(targetPitch-pitch)>.001;
-   if(moving&&visible)raf=requestAnimationFrame(update);else raf=0;
+   if(visible&&(moving||(!paused&&!document.hidden)))raf=requestAnimationFrame(update);else lastFrame=0;
   };
-  const render=()=>{if(!raf&&visible)raf=requestAnimationFrame(update)};
-  const turn=(dx:number,dy:number)=>{targetYaw+=dx;targetPitch=Math.max(-.75,Math.min(.75,targetPitch+dy));render()};
-  host.addEventListener('pointerdown',e=>{if(e.button!==0)return;active=true;lastX=e.clientX;lastY=e.clientY;host.setPointerCapture(e.pointerId);host.classList.add('grabbing')});
+  const render=()=>{if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(update)};
+  const hold=()=>{resumeAt=performance.now()+4500};
+  const turn=(dx:number,dy:number)=>{hold();targetYaw+=dx;targetPitch=Math.max(-.75,Math.min(.75,targetPitch+dy));render()};
+  control.addEventListener('pointerdown',e=>e.stopPropagation());
+  control.addEventListener('click',e=>{e.stopPropagation();paused=!paused;resumeAt=0;updateControl();render()});
+  host.addEventListener('pointerdown',e=>{if(e.button!==0||(e.target as Element).closest('.rotation-control'))return;active=true;hold();lastX=e.clientX;lastY=e.clientY;host.setPointerCapture(e.pointerId);host.classList.add('grabbing')});
   host.addEventListener('pointermove',e=>{if(!active)return;turn((e.clientX-lastX)*.013,(e.clientY-lastY)*.008);lastX=e.clientX;lastY=e.clientY});
-  const end=()=>{active=false;host.classList.remove('grabbing')};host.addEventListener('pointerup',end);host.addEventListener('pointercancel',end);host.addEventListener('lostpointercapture',end);
-  host.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();if(e.key==='Home'){targetYaw=Math.PI-.32;targetPitch=.075;render()}else turn(e.key==='ArrowRight'?.32:e.key==='ArrowLeft'?-.32:0,e.key==='ArrowDown'?.17:e.key==='ArrowUp'?-.17:0)});
-  const obs=new IntersectionObserver(es=>{visible=!!es[0]?.isIntersecting;if(visible)render()},{rootMargin:'100px'});obs.observe(host);render();
+  const end=()=>{if(active)hold();active=false;host.classList.remove('grabbing');render()};host.addEventListener('pointerup',end);host.addEventListener('pointercancel',end);host.addEventListener('lostpointercapture',end);
+  host.addEventListener('keydown',e=>{if(e.target!==host||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();hold();if(e.key==='Home'){targetYaw=Math.PI-.32;targetPitch=.075;render()}else turn(e.key==='ArrowRight'?.32:e.key==='ArrowLeft'?-.32:0,e.key==='ArrowDown'?.17:e.key==='ArrowUp'?-.17:0)});
+  const obs=new IntersectionObserver(es=>{visible=!!es[0]?.isIntersecting;if(visible)render();else{cancelAnimationFrame(raf);raf=0;lastFrame=0}},{rootMargin:'100px'});obs.observe(host);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;lastFrame=0}else render()});render();
   try{
    // Native Three.js is optional at runtime. The two-sided photographic turntable remains usable without WebGL.
    const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'});if(!context)continue;
@@ -167,9 +182,9 @@ function motion(){
  if(gsap&&ST){
   const visuals=document.querySelectorAll<HTMLElement>('[data-photo-story]');
   visuals.forEach(v=>{const im=v.querySelector('img');if(im)gsap.fromTo(im,{scale:1.13,yPercent:-4},{scale:1,yPercent:4,ease:'none',scrollTrigger:{trigger:v,start:'top bottom',end:'bottom top',scrub:1.05}})});
-  const product=document.querySelector('.products-section');if(product)gsap.fromTo('.model-photo img',{y:14,scale:.98},{y:0,scale:1.015,stagger:.07,ease:'none',scrollTrigger:{trigger:product,start:'top 94%',end:'bottom 30%',scrub:.95}});
   
-  const process=document.querySelector('.process-layout .step-display');if(process)new MutationObserver(()=>{const art=process.querySelector('.stage-art');const txt=process.querySelector('.stage-copy');if(art)gsap.fromTo(art,{autoAlpha:0,scale:.94,x:25},{autoAlpha:1,scale:1,x:0,duration:.72,ease:'power3.out'});if(txt)gsap.fromTo(txt,{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.54,delay:.1,ease:'power3.out'})}).observe(process,{childList:true});
+  
+
   const wiz=document.querySelector('#wizard-content');if(wiz)new MutationObserver(()=>{gsap.fromTo(wiz,{autoAlpha:.2,y:12},{autoAlpha:1,y:0,duration:.34,ease:'power2.out',overwrite:true})}).observe(wiz,{childList:true});
  }
  document.querySelectorAll<HTMLElement>('.model-card,.feature').forEach(el=>{el.addEventListener('pointermove',ev=>{const r=el.getBoundingClientRect();el.style.setProperty('--tiltx',((ev.clientY-r.top)/r.height-.5)*-8+'deg');el.style.setProperty('--tilty',((ev.clientX-r.left)/r.width-.5)*8+'deg');el.style.setProperty('--spotx',(ev.clientX-r.left)+'px');el.style.setProperty('--spoty',(ev.clientY-r.top)+'px')});el.addEventListener('pointerleave',()=>{el.style.setProperty('--tiltx','0deg');el.style.setProperty('--tilty','0deg')})});
