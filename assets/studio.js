@@ -104,8 +104,8 @@ function teardown(){
   control.setAttribute('aria-pressed',String(paused));control.setAttribute('aria-label',paused?msg('Demontageanimatie starten','Play teardown animation'):msg('Demontageanimatie pauzeren','Pause teardown animation'));
   control.innerHTML=paused?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 19 12 8 19V5Z"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>';
  };
- const sync=()=>{if(!ready||!api)return;try{if(paused||!visible||document.hidden)api.pause();else api.play()}catch{}};
- const fallback=()=>{if(settled)return;settled=true;clearTimeout(loadTimer);host.dataset.teardownState='fallback';try{api?.pause();frame.src='about:blank'}catch{};frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;setStatus('3D-model tijdelijk niet beschikbaar. Bekijk het originele model via de link.','3D model temporarily unavailable. Open the original model using the link.')};
+ const sync=()=>{const stopped=paused||!visible||document.hidden;host.dataset.previewPaused=String(stopped);if(!ready||!api)return;try{if(stopped)api.pause();else api.play()}catch{}};
+ const fallback=()=>{if(settled)return;settled=true;clearTimeout(loadTimer);host.dataset.teardownState='fallback';try{api?.pause();frame.src='about:blank'}catch{};frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;setStatus('Geanimeerde voorbeeldweergave. Bekijk het originele 3D-model via de link.','Animated preview. Open the original 3D model using the link.');sync()};
  const show=(configured        )=>{
   if(settled)return;settled=true;clearTimeout(loadTimer);ready=true;
   host.dataset.teardownState='ready';host.dataset.teardownConfigured=String(configured);
@@ -142,7 +142,7 @@ function teardown(){
   });
  };
  const launch=()=>{
-  if(started)return;started=true;host.dataset.teardownState='loading';
+  if(started)return;started=true;host.dataset.teardownState='loading';control.hidden=false;updateControl();sync();
   loadTimer=window.setTimeout(fallback,32000);
   const initialize=()=>{
    if(settled)return;

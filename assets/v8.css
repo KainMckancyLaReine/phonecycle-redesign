@@ -27,3 +27,22 @@
 }
 @media(max-width:370px){.teardown-stage{border-radius:18px}.teardown-caption{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.b2b-product{animation:none}.teardown-poster,.teardown-viewer{transition:none}}
+
+/* Local 2D motion preview — exact published (licensed) model image, separated into layers.
+   It keeps the stage stable and animated while the full external 3D model is unavailable. */
+.teardown-local-preview{position:absolute;inset:0;overflow:hidden;background:#212121;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.teardown-figure:is([data-teardown-state="loading"],[data-teardown-state="fallback"]) .teardown-local-preview{opacity:1}
+.teardown-artboard{position:absolute;left:50%;top:50%;width:110%;aspect-ratio:4/3;transform:translate(-50%,-50%)}
+.teardown-layer{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill;will-change:transform;animation-duration:5.2s;animation-timing-function:cubic-bezier(.65,0,.35,1);animation-iteration-count:infinite;animation-fill-mode:both}
+.teardown-layer-back{clip-path:polygon(47.2% 20.8%,60.8% 17.1%,64% 19.1%,64% 82%,58% 86%,46.1% 78%,46.3% 57%,46.8% 38%);animation-name:teardownBack}
+.teardown-layer-parts{clip-path:polygon(36.8% 26%,46.9% 26%,47% 60%,48.7% 60%,48.7% 67%,45.8% 67%,45.8% 80%,36.8% 77%);animation-name:teardownParts}
+.teardown-layer-screen{clip-path:polygon(25.1% 16%,35.9% 12.2%,36.8% 14%,37.1% 88.8%,35.3% 90%,25.5% 84%,25.2% 21%);animation-name:teardownScreen}
+@keyframes teardownBack{0%,100%{transform:translateX(-1.5%)}44%,58%{transform:translateX(10%)}}
+@keyframes teardownParts{0%,100%{transform:translateX(7%)}44%,58%{transform:translateX(0)}}
+@keyframes teardownScreen{0%,100%{transform:translateX(13%)}44%,58%{transform:translateX(-8%)}}
+.teardown-figure[data-preview-paused="true"] .teardown-layer,.teardown-figure[data-teardown-state="ready"] .teardown-layer{animation-play-state:paused;will-change:auto}
+.teardown-figure[data-teardown-state="ready"] .teardown-local-preview{opacity:0}
+.teardown-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+.teardown-toggle[hidden]{display:none}
+@media(max-width:370px){.teardown-actions{gap:7px}.teardown-toggle{flex-basis:32px;width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){.teardown-local-preview{transition:none}}
