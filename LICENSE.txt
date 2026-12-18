@@ -1,0 +1,18 @@
+KM-DEV — PROPRIETARY SOFTWARE NOTICE
+Copyright (c) 2026 KM-DEV. All rights reserved.
+
+The original code, custom interface implementation, authored design elements,
+and animation logic created by KM-DEV for this project are proprietary.
+Access to the published website permits ordinary viewing and evaluation.
+No additional permission is granted to reproduce, modify, distribute,
+republish, resell, commercially exploit or deploy KM-DEV's original work
+without prior written permission from KM-DEV.
+
+This notice does not restrict rights that cannot be restricted by law or
+permissions granted under the terms of the hosting platform. It does not
+apply to third-party assets, trademarks, product imagery, libraries, fonts
+or other material governed by their own licences. Their respective owners
+retain their rights; open-source and Creative Commons licence conditions
+remain unchanged. See the site's Credits & Licences page for attribution.
+
+This notice is not a technical access-control mechanism.

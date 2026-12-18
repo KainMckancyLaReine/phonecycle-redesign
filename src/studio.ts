@@ -92,78 +92,21 @@ async function nativePhones(){
   }catch{host.classList.remove('native-ready')}
  }
 }
-/** Exact, licensed iPhone 12 teardown via the official Sketchfab Viewer API.
- * The stage remains stable while the model loads. The local poster is always available. */
+/** Local layered visualisation. No external viewer, UI, tracking or iframe. */
 function teardown(){
  const host=document.querySelector<HTMLElement>('[data-teardown]');if(!host)return;
- const frame=host.querySelector<HTMLIFrameElement>('.teardown-viewer')!,control=host.querySelector<HTMLButtonElement>('.teardown-toggle')!,status=host.querySelector<HTMLElement>('[data-teardown-status]')!;
- const uid=host.dataset.teardownId!;
- let api:any,ready=false,started=false,visible=false,paused=reduced,settled=false,loadTimer=0;
- const setStatus=(nl:string,en:string)=>{status.textContent=msg(nl,en)};
+ const control=host.querySelector<HTMLButtonElement>('.teardown-toggle')!;
+ let visible=false,paused=reduced;
  const updateControl=()=>{
   control.setAttribute('aria-pressed',String(paused));control.setAttribute('aria-label',paused?msg('Demontageanimatie starten','Play teardown animation'):msg('Demontageanimatie pauzeren','Pause teardown animation'));
   control.innerHTML=paused?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 19 12 8 19V5Z"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>';
  };
- const sync=()=>{const stopped=paused||!visible||document.hidden;host.dataset.previewPaused=String(stopped);if(!ready||!api)return;try{if(stopped)api.pause();else api.play()}catch{}};
- const fallback=()=>{if(settled)return;settled=true;clearTimeout(loadTimer);host.dataset.teardownState='fallback';try{api?.pause();frame.src='about:blank'}catch{};frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;setStatus('Geanimeerde voorbeeldweergave. Bekijk het originele 3D-model via de link.','Animated preview. Open the original 3D model using the link.');sync()};
- const show=(configured:boolean)=>{
-  if(settled)return;settled=true;clearTimeout(loadTimer);ready=true;
-  host.dataset.teardownState='ready';host.dataset.teardownConfigured=String(configured);
-  frame.removeAttribute('aria-hidden');frame.tabIndex=0;control.hidden=false;updateControl();
-  setStatus(configured?'Versnelde, doorlopende 3D-demontage':'3D-model geladen in de standaardweergave',configured?'Accelerated looping 3D teardown':'3D model loaded in standard playback');
-  sync();
- };
+ const sync=()=>{host.dataset.previewPaused=String(paused||!visible||document.hidden)};
+ host.dataset.teardownState='local';control.hidden=false;updateControl();
  control.addEventListener('click',()=>{paused=!paused;updateControl();sync()});
- const configure=(viewer:any)=>{
-  if(settled)return;
-  // getAnimations() supplies the clip duration in seconds. Aim for a ~5.5 second
-  // cycle while guaranteeing a meaningful increase over the authored speed.
-  viewer.pause();
-  viewer.getAnimations((err:any,clips:any[])=>{
-   if(settled)return;
-   if(err||!clips?.length){show(false);return}
-   const [animationId,,duration]=clips[0];
-   const seconds=Number(duration);
-   const speed=Number.isFinite(seconds)&&seconds>0?Math.max(1.8,Math.min(10,seconds/5.5)):3;
-   viewer.setCurrentAnimationByUID(animationId,(selectionError:any)=>{
-    if(settled)return;
-    if(selectionError){show(false);return}
-    viewer.pause();
-    viewer.setCycleMode('loopOne',(cycleError:any)=>{
-     if(settled)return;
-     viewer.setSpeed(speed,(speedError:any)=>{
-      if(settled)return;
-      if(!cycleError)host.dataset.teardownCycle='loopOne';
-      if(!speedError){host.dataset.teardownSpeed=String(speed);if(Number.isFinite(seconds))host.dataset.teardownDuration=String(seconds/speed)}
-      viewer.seekTo(0,()=>show(!cycleError&&!speedError));
-     });
-    });
-   });
-  });
- };
- const launch=()=>{
-  if(started)return;started=true;host.dataset.teardownState='loading';control.hidden=false;updateControl();sync();
-  loadTimer=window.setTimeout(fallback,32000);
-  const initialize=()=>{
-   if(settled)return;
-   const Sketchfab=(window as any).Sketchfab;if(!Sketchfab){fallback();return}
-   try{
-    new Sketchfab('1.12.1',frame).init(uid,{
-     autostart:1,camera:0,preload:0,animation_autoplay:0,autospin:0,
-     annotations_visible:0,annotation_tooltip_visible:0,ui_animations:0,ui_help:0,ui_settings:0,ui_vr:0,ui_ar:0,ui_inspector:0,
-     success:(viewer:any)=>{if(settled)return;api=viewer;viewer.addEventListener('viewerready',()=>configure(viewer));viewer.start()},
-     error:fallback
-    });
-   }catch{fallback()}
-  };
-  if((window as any).Sketchfab)initialize();
-  else{
-   const script=document.createElement('script');script.src='https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js';script.async=true;script.onload=initialize;script.onerror=fallback;document.head.append(script);
-  }
- };
- const observer=new IntersectionObserver(entries=>{visible=!!entries[0]?.isIntersecting;if(visible)launch();sync()},{rootMargin:'100px'});
+ const observer=new IntersectionObserver(entries=>{visible=!!entries[0]?.isIntersecting;sync()},{rootMargin:'0px'});
  observer.observe(host);document.addEventListener('visibilitychange',sync);
- addEventListener('pagehide',()=>{clearTimeout(loadTimer);observer.disconnect();try{api?.pause()}catch{}},{once:true});
+ addEventListener('pagehide',()=>{observer.disconnect();host.dataset.previewPaused='true'},{once:true});
 }
 /** Original isometric living-world diorama. Layered voxel geology, river, woodland, wind and clouds. */
 type Voxel = {x:number;z:number;y:number;h:number;size:number;top:string;left:string;right:string;grow?:number};

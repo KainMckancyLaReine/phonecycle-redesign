@@ -1,0 +1,87 @@
+/* Final type, rhythm and accessibility pass. The original palette stays intact. */
+:root{--content-ink:#193746;--readable:#3f5964;--focus:#006e7d}
+body{font-family:Inter,Arial,sans-serif;line-height:1.65;letter-spacing:0;font-kerning:normal}
+h1,h2,h3,h4{letter-spacing:-.026em;line-height:1.16;text-wrap:pretty}
+h1,.v3-hero h1,.b2b-copy h1,.page-head h1{letter-spacing:-.028em;line-height:1.13}
+.v3-hero h1 .title-line,.b2b-copy h1 .title-line{line-height:1.13;padding-bottom:.025em;margin-bottom:0}
+.v3-hero h1 .title-line>span,.b2b-copy h1 .title-line>span{line-height:inherit;overflow-wrap:normal}
+.v3-hero h1{font-size:clamp(43px,5.3vw,87px)}
+.b2b-copy h1{font-size:clamp(39px,4.25vw,68px)}
+.section-heading h2,.about-text h2,.reuse-copy h2,.carbon-copy h2,.impact h2,.journey-chapter h2,.story-text h2{letter-spacing:-.028em;line-height:1.13;text-wrap:balance}
+.section-heading h2{font-size:clamp(34px,4.65vw,71px)}
+.reuse-copy h2{font-size:clamp(35px,4.6vw,69px)}
+.workflow-display .stage-copy h3,.wizard-content h2,.feature h3,.b2b-benefit h3,.bot-header h2{letter-spacing:-.018em;line-height:1.2}
+.v3-models .model-name,.workflow-tabs .workflow-text strong{letter-spacing:-.012em;line-height:1.25}
+.nav-links a,.btn,.footer-heading,.mobile-menu .mobile-nav-link,.model-next,.choice strong,.label,.eyebrow{letter-spacing:0}
+.nav-links a,.nav .language{font-size:13px;font-weight:600}
+.btn{line-height:1.35;gap:12px;white-space:normal;text-align:center}
+.eyebrow,.b2b-kicker,.journey-kicker,.v3-eyebrow{letter-spacing:.045em;font-size:12px;line-height:1.45}
+.v3-hero-copy>p,.b2b-copy>p,.reuse-copy p,.about-text p,.section-heading p,.subhead,.workflow-display .stage-copy p,.faq-list p,.legal p{line-height:1.7;text-wrap:pretty}
+.v3-hero-copy>p,.b2b-copy>p{margin-top:24px}
+.section-heading{gap:clamp(14px,2.4vw,36px);align-items:end}
+.section-heading p{max-width:460px;margin:0;color:#3f5964}
+.feature p,.b2b-benefit p,.team-grid p,.choice small,.workflow-tabs .workflow-text small{line-height:1.55}
+.hero-trust>div,.b2b-trust .hero-trust>div,.v3-trust .hero-trust>div{line-height:1.4;gap:10px;font-size:13px;min-width:0}
+.hero-trust>div .symbol{flex-shrink:0}
+.v3-models .model-next{font-size:13px;line-height:1.4}
+.wizard-content .choice,.fleet-controls .choice{line-height:1.45}
+.wizard-content .choice small,.fleet-controls .choice small{font-size:13px}
+.wizard-content h2{margin-bottom:12px}
+.wizard-content>p{margin-bottom:20px}
+.field label{line-height:1.45}
+.fleet-result .label,.quote-panel .label{font-size:13px;line-height:1.5}
+.fleet-result output,.quote-panel .estimate{letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.18}
+.bot-topics button{font-size:12px;line-height:1.45}
+.bot-note{font-size:11px;line-height:1.45}
+.bot-message{font-size:14px;line-height:1.6}
+.footer-heading{font-size:16px;line-height:1.4}
+.footer-links,.footer-end{line-height:1.6;gap:12px 20px}
+.footer-end{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:12px}
+.footer-end a{text-underline-offset:3px}
+.credits-content a{text-decoration:underline;text-underline-offset:3px;color:#07586c;font-weight:600}
+.credits-content .actions a{text-decoration:none}
+@media(min-width:761px) and (max-width:1100px){
+ .v3-hero h1{font-size:clamp(40px,5.8vw,60px)}
+ .b2b-copy h1{font-size:clamp(31px,4.18vw,48px)}
+ .hero-trust>div,.b2b-trust .hero-trust>div,.v3-trust .hero-trust>div{font-size:12px}
+}
+@media(max-width:760px){
+ h1,.v3-hero h1,.b2b-copy h1,.page-head h1{line-height:1.14;letter-spacing:-.022em}
+ .v3-hero h1{font-size:clamp(34px,9vw,66px)}
+ .b2b-copy h1{font-size:clamp(29px,7.7vw,56px)}
+ .v3-hero-copy>p,.b2b-copy>p{margin-top:20px}
+ .v3-hero .actions,.b2b-copy .actions{margin-top:24px;gap:10px}
+ .section-heading h2,.about-text h2,.reuse-copy h2,.carbon-copy h2{font-size:clamp(31px,7.8vw,52px);line-height:1.15}
+ .section-heading{gap:13px}
+ .v3-models .model-next{font-size:12px}
+ .hero-trust>div,.b2b-trust .hero-trust>div,.v3-trust .hero-trust>div{font-size:12px;line-height:1.45;gap:7px}
+ .footer-end{justify-content:flex-start;column-gap:18px;row-gap:11px}
+ .footer-end>span{flex-basis:100%}
+ .mobile-menu .mobile-nav-link{line-height:1.23}
+ .footer{padding-bottom:105px}
+}
+@media(max-width:370px){
+ .v3-hero h1{font-size:clamp(31px,9vw,35px)}
+ .b2b-copy h1{font-size:clamp(26px,7.7vw,29px)}
+ .v3-models .model-next{font-size:11.5px}
+ .v3-models .model-next>span{width:24px;height:24px}
+}
+@media(prefers-reduced-motion:reduce){.teardown-local-preview{transition:none}}
+/* Standard Inter rather than condensed display tracking for longer, more readable titles. */
+h1,h2,h3,h4,.v3-models .model-name,.workflow-tabs .workflow-text strong,.mobile-menu .mobile-nav-link{
+ font-family:Inter,Arial,sans-serif;letter-spacing:-.016em
+}
+.v3-hero h1,.b2b-copy h1,.page-head h1{letter-spacing:-.019em}
+.b2b-section-title h2{font-size:clamp(35px,4.7vw,72px);line-height:1.13;letter-spacing:-.018em;text-wrap:pretty}
+.b2b-section-title p{line-height:1.7}
+.b2b-benefit h3,.feature h3,.team-grid h3{letter-spacing:-.012em;overflow-wrap:anywhere;hyphens:auto}
+.v3-models .model-name{width:100%;margin-inline:0;padding-inline:3px;overflow-wrap:normal;min-width:0}
+.v3-models .model-next{width:100%;min-width:0;margin-inline:0;padding-inline:3px;box-sizing:border-box}
+.footer .brand-original .logo-white{filter:brightness(0) invert(1)}
+@media(max-width:760px){
+ .b2b-section-title h2{font-size:clamp(30px,7.8vw,50px);line-height:1.16}
+ .bot-launch{width:49px;height:49px;padding:0;justify-content:center;position:relative}
+ .bot-launch>span:not(.bot-launch-dot){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .bot-launch .bot-launch-dot{position:absolute;right:8px;top:8px;width:5px;height:5px}
+ .bot-launch .pc-icon{width:27px;height:27px}
+}

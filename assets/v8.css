@@ -1,48 +1,24 @@
-/* V8 – exact licensed teardown in the business hero. Stable dimensions before, during and after load. */
+/* Business visual: local licensed image layers; no embedded player. */
 .b2b-hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(28px,4.4vw,70px)}
 .b2b-product{min-width:0;width:100%;align-self:center;animation:copyArrive .5s .1s both}
-.teardown-figure{width:100%;min-width:0;margin:0;display:grid;gap:12px}
-.teardown-stage{width:100%;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.18;min-height:0;max-height:560px;border-radius:26px;background:#212121;box-shadow:0 24px 60px #102e3826}
-.teardown-poster,.teardown-viewer{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.teardown-poster{object-fit:cover;object-position:center;background:#212121;transition:opacity .25s ease}
-.teardown-viewer{z-index:1;opacity:0;pointer-events:none;transition:opacity .3s ease}
-.teardown-figure[data-teardown-state="ready"] .teardown-viewer{opacity:1;pointer-events:auto}
-.teardown-figure[data-teardown-state="ready"] .teardown-poster{opacity:0}
-.teardown-caption{min-height:34px;display:flex;gap:10px;justify-content:space-between;align-items:center;color:#4d6872;font-size:12px;line-height:1.4;padding-inline:2px}
-.teardown-credit{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.teardown-credit a{text-underline-offset:3px;text-decoration:underline;color:#476570}
-.teardown-fallback-link{display:inline-flex;align-items:center;gap:5px;font-weight:650;color:#07586c;white-space:nowrap;min-height:32px}
-.teardown-fallback-link svg{width:15px;height:15px}
-.teardown-figure[data-teardown-state="ready"] .teardown-fallback-link{display:none}
-.teardown-toggle{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #d2e2e2;border-radius:50%;background:#fff;color:#07586c;cursor:pointer;transition:background .22s}
-.teardown-toggle:hover{background:#e5f4f2}
-.teardown-toggle svg{width:17px;height:17px}
-@media(min-width:761px) and (max-width:1000px){.b2b-hero-grid{gap:26px}.teardown-stage{border-radius:22px;aspect-ratio:1.12}}
-@media(max-width:760px){
- .b2b-hero-grid{grid-template-columns:minmax(0,1fr);gap:26px;padding-bottom:24px}
- .b2b-product{max-width:520px;justify-self:center}
- .teardown-stage{aspect-ratio:1.12;border-radius:20px;max-height:440px}
- .teardown-figure{gap:8px}
- .teardown-caption{font-size:11.5px;min-height:32px}
-}
-@media(max-width:370px){.teardown-stage{border-radius:18px}.teardown-caption{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.b2b-product{animation:none}.teardown-poster,.teardown-viewer{transition:none}}
-
-/* Local 2D motion preview — exact published (licensed) model image, separated into layers.
-   It keeps the stage stable and animated while the full external 3D model is unavailable. */
-.teardown-local-preview{position:absolute;inset:0;overflow:hidden;background:#212121;opacity:0;pointer-events:none;transition:opacity .25s ease}
-.teardown-figure:is([data-teardown-state="loading"],[data-teardown-state="fallback"]) .teardown-local-preview{opacity:1}
+.teardown-figure{width:100%;min-width:0;margin:0}
+.teardown-stage{width:100%;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.18;min-height:0;max-height:560px;border-radius:28px;background:#212121;box-shadow:0 24px 60px #102e3826}
+.teardown-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#212121;display:block}
+.teardown-local-preview{position:absolute;inset:0;overflow:hidden;background:#212121;opacity:0;pointer-events:none;transition:opacity .28s ease}
+.teardown-figure[data-teardown-state="local"] .teardown-local-preview{opacity:1}
 .teardown-artboard{position:absolute;left:50%;top:50%;width:110%;aspect-ratio:4/3;transform:translate(-50%,-50%)}
-.teardown-layer{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill;will-change:transform;animation-duration:5.2s;animation-timing-function:cubic-bezier(.65,0,.35,1);animation-iteration-count:infinite;animation-fill-mode:both}
-.teardown-layer-back{clip-path:polygon(47.2% 20.8%,60.8% 17.1%,64% 19.1%,64% 82%,58% 86%,46.1% 78%,46.3% 57%,46.8% 38%);animation-name:teardownBack}
-.teardown-layer-parts{clip-path:polygon(36.8% 26%,46.9% 26%,47% 60%,48.7% 60%,48.7% 67%,45.8% 67%,45.8% 80%,36.8% 77%);animation-name:teardownParts}
+.teardown-layer{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill;will-change:transform;animation-duration:10.4s;animation-timing-function:cubic-bezier(.45,0,.26,1);animation-iteration-count:infinite;animation-fill-mode:both}
+.teardown-layer-back{clip-path:polygon(47.7% 20.8%,60.8% 17.1%,64% 19.1%,64% 82%,58% 86%,46.1% 78%,46.1% 68%,48.6% 68%,48.6% 58%,47.5% 58%,47.4% 38%);animation-name:teardownBack}
+.teardown-layer-parts{clip-path:polygon(37.2% 26%,46.8% 26%,47% 60%,48.5% 60%,48.5% 67%,45.8% 67%,45.8% 80%,37.2% 77%);animation-name:teardownParts}
 .teardown-layer-screen{clip-path:polygon(25.1% 16%,35.9% 12.2%,36.8% 14%,37.1% 88.8%,35.3% 90%,25.5% 84%,25.2% 21%);animation-name:teardownScreen}
-@keyframes teardownBack{0%,100%{transform:translateX(-1.5%)}44%,58%{transform:translateX(10%)}}
-@keyframes teardownParts{0%,100%{transform:translateX(7%)}44%,58%{transform:translateX(0)}}
-@keyframes teardownScreen{0%,100%{transform:translateX(13%)}44%,58%{transform:translateX(-8%)}}
-.teardown-figure[data-preview-paused="true"] .teardown-layer,.teardown-figure[data-teardown-state="ready"] .teardown-layer{animation-play-state:paused;will-change:auto}
-.teardown-figure[data-teardown-state="ready"] .teardown-local-preview{opacity:0}
-.teardown-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+@keyframes teardownBack{0%,9%,92%,100%{transform:translateX(10%)}44%,58%{transform:translateX(-1.5%)}}
+@keyframes teardownParts{0%,9%,92%,100%{transform:translateX(0)}44%,58%{transform:translateX(7%)}}
+@keyframes teardownScreen{0%,9%,92%,100%{transform:translateX(-8%)}44%,58%{transform:translateX(13%)}}
+.teardown-figure[data-preview-paused="true"] .teardown-layer{animation-play-state:paused;will-change:auto}
+.teardown-toggle{position:absolute;right:17px;bottom:17px;z-index:3;width:42px;height:42px;display:grid;place-items:center;border:1px solid #ffffff42;border-radius:50%;background:#ffffff13;color:#eef8f7;cursor:pointer;transition:background .22s;backdrop-filter:blur(8px)}
+.teardown-toggle:hover{background:#ffffff2e}
+.teardown-toggle svg{width:18px;height:18px}
 .teardown-toggle[hidden]{display:none}
-@media(max-width:370px){.teardown-actions{gap:7px}.teardown-toggle{flex-basis:32px;width:32px;height:32px}}
-@media(prefers-reduced-motion:reduce){.teardown-local-preview{transition:none}}
+@media(min-width:761px) and (max-width:1000px){.b2b-hero-grid{gap:26px}.teardown-stage{border-radius:22px;aspect-ratio:1.12}}
+@media(max-width:760px){.b2b-hero-grid{grid-template-columns:minmax(0,1fr);gap:26px;padding-bottom:24px}.b2b-product{max-width:520px;justify-self:center}.teardown-stage{aspect-ratio:1.12;border-radius:22px;max-height:440px}.teardown-toggle{right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){.b2b-product{animation:none}.teardown-local-preview{transition:none}}
