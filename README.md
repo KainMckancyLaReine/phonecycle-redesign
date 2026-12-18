@@ -64,3 +64,9 @@ Select Settings > Pages > Deploy from a branch, branch main, folder / (root). Al
 - New responsive mobile navigation uses an animated rounded overlay, animated icon, scrim, keyboard focus containment, Escape handling and a direct selling CTA.
 - Consumer and business steps use task-specific icon nodes, moving connector and selected-panel transitions. Manual selection preserves readable content.
 - BotCycle is a bilingual local rule-based assistant, not a live operator or generative AI backend. It answers supported questions, suggests relevant pages and directs unknown or order-specific inquiries to official PhoneCycle support. No messages or personal data are transmitted or stored.
+
+## V8 — business iPhone 12 teardown
+The Dutch and English business pages now use Peter_D's exact animated **iPhone 12 Teardown** model, via the official Sketchfab Viewer API (not a recreated asset). Source: https://sketchfab.com/3d-models/iphone-12-teardown-708eaa5d195544918e5f70b69eedcdfa · CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. The attribution is displayed next to the visual. The local WebP poster is a cropped and resized version of the model's published preview. Sketchfab's free embed can retain its own branding; the full independent GLB is not included.
+- Selects the model's existing animation and requests `loopOne`; uses `getAnimations` duration to target an approximately 5.5-second cycle (speed factor bounded to 1.8–10). The API verifies both commands before flagging configured playback. Pause/play is available and reduced-motion preferences start paused.
+- Preserves a static locally hosted preview if the external renderer is unavailable. Home retains the existing iPhone 18 Pro Max rotation.
+- Removed the small changing CO₂ phase label from both landing pages while maintaining the diorama and counter.

@@ -92,13 +92,86 @@ async function nativePhones(){
   }catch{host.classList.remove('native-ready')}
  }
 }
+/** Exact, licensed iPhone 12 teardown via the official Sketchfab Viewer API.
+ * The stage remains stable while the model loads. The local poster is always available. */
+function teardown(){
+ const host=document.querySelector             ('[data-teardown]');if(!host)return;
+ const frame=host.querySelector                   ('.teardown-viewer') ,control=host.querySelector                   ('.teardown-toggle') ,status=host.querySelector             ('[data-teardown-status]') ;
+ const uid=host.dataset.teardownId ;
+ let api    ,ready=false,started=false,visible=false,paused=reduced,settled=false,loadTimer=0;
+ const setStatus=(nl       ,en       )=>{status.textContent=msg(nl,en)};
+ const updateControl=()=>{
+  control.setAttribute('aria-pressed',String(paused));control.setAttribute('aria-label',paused?msg('Demontageanimatie starten','Play teardown animation'):msg('Demontageanimatie pauzeren','Pause teardown animation'));
+  control.innerHTML=paused?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 19 12 8 19V5Z"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>';
+ };
+ const sync=()=>{if(!ready||!api)return;try{if(paused||!visible||document.hidden)api.pause();else api.play()}catch{}};
+ const fallback=()=>{if(settled)return;settled=true;clearTimeout(loadTimer);host.dataset.teardownState='fallback';try{api?.pause();frame.src='about:blank'}catch{};frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;setStatus('3D-model tijdelijk niet beschikbaar. Bekijk het originele model via de link.','3D model temporarily unavailable. Open the original model using the link.')};
+ const show=(configured        )=>{
+  if(settled)return;settled=true;clearTimeout(loadTimer);ready=true;
+  host.dataset.teardownState='ready';host.dataset.teardownConfigured=String(configured);
+  frame.removeAttribute('aria-hidden');frame.tabIndex=0;control.hidden=false;updateControl();
+  setStatus(configured?'Versnelde, doorlopende 3D-demontage':'3D-model geladen in de standaardweergave',configured?'Accelerated looping 3D teardown':'3D model loaded in standard playback');
+  sync();
+ };
+ control.addEventListener('click',()=>{paused=!paused;updateControl();sync()});
+ const configure=(viewer    )=>{
+  if(settled)return;
+  // getAnimations() supplies the clip duration in seconds. Aim for a ~5.5 second
+  // cycle while guaranteeing a meaningful increase over the authored speed.
+  viewer.pause();
+  viewer.getAnimations((err    ,clips      )=>{
+   if(settled)return;
+   if(err||!clips?.length){show(false);return}
+   const [animationId,,duration]=clips[0];
+   const seconds=Number(duration);
+   const speed=Number.isFinite(seconds)&&seconds>0?Math.max(1.8,Math.min(10,seconds/5.5)):3;
+   viewer.setCurrentAnimationByUID(animationId,(selectionError    )=>{
+    if(settled)return;
+    if(selectionError){show(false);return}
+    viewer.pause();
+    viewer.setCycleMode('loopOne',(cycleError    )=>{
+     if(settled)return;
+     viewer.setSpeed(speed,(speedError    )=>{
+      if(settled)return;
+      if(!cycleError)host.dataset.teardownCycle='loopOne';
+      if(!speedError){host.dataset.teardownSpeed=String(speed);if(Number.isFinite(seconds))host.dataset.teardownDuration=String(seconds/speed)}
+      viewer.seekTo(0,()=>show(!cycleError&&!speedError));
+     });
+    });
+   });
+  });
+ };
+ const launch=()=>{
+  if(started)return;started=true;host.dataset.teardownState='loading';
+  loadTimer=window.setTimeout(fallback,32000);
+  const initialize=()=>{
+   if(settled)return;
+   const Sketchfab=(window       ).Sketchfab;if(!Sketchfab){fallback();return}
+   try{
+    new Sketchfab('1.12.1',frame).init(uid,{
+     autostart:1,camera:0,preload:0,animation_autoplay:0,autospin:0,
+     annotations_visible:0,annotation_tooltip_visible:0,ui_animations:0,ui_help:0,ui_settings:0,ui_vr:0,ui_ar:0,ui_inspector:0,
+     success:(viewer    )=>{if(settled)return;api=viewer;viewer.addEventListener('viewerready',()=>configure(viewer));viewer.start()},
+     error:fallback
+    });
+   }catch{fallback()}
+  };
+  if((window       ).Sketchfab)initialize();
+  else{
+   const script=document.createElement('script');script.src='https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js';script.async=true;script.onload=initialize;script.onerror=fallback;document.head.append(script);
+  }
+ };
+ const observer=new IntersectionObserver(entries=>{visible=!!entries[0]?.isIntersecting;if(visible)launch();sync()},{rootMargin:'100px'});
+ observer.observe(host);document.addEventListener('visibilitychange',sync);
+ addEventListener('pagehide',()=>{clearTimeout(loadTimer);observer.disconnect();try{api?.pause()}catch{}},{once:true});
+}
 /** Original isometric living-world diorama. Layered voxel geology, river, woodland, wind and clouds. */
                                                                                                                 
 function carbon(){
  document.querySelectorAll             ('[data-carbon]').forEach(section=>{
-  const canvas=section.querySelector                   ('[data-carbon-canvas]') ,ctx=canvas.getContext('2d'),art=section.querySelector             ('.carbon-art') ,metric=section.querySelector             ('[data-carbon-value]') ,phase=section.querySelector             ('[data-carbon-phase]') ;
+  const canvas=section.querySelector                   ('[data-carbon-canvas]') ,ctx=canvas.getContext('2d'),art=section.querySelector             ('.carbon-art') ,metric=section.querySelector             ('[data-carbon-value]') ;
   if(!ctx)return;
-  let width=1,height=1,dpr=1,visible=false,raf=0,progress=0,entered=0,lastCount=-1,lastPhase=-1;
+  let width=1,height=1,dpr=1,visible=false,raf=0,progress=0,entered=0,lastCount=-1;
   let seed=1277;function rand(){seed=(Math.imul(seed,1664525)+1013904223)|0;return(seed>>>0)/4294967296}
   const land        =[],trees                                                                     =[],grass                                            =[];
   const river=(x       ,z       )=>Math.abs(x-(1.4*Math.sin(z*.64)-.75))<.78;
@@ -112,7 +185,7 @@ function carbon(){
    else if(!wat&&rand()<.3)grass.push({x:x+.18,z:z+.12,y:g,delay:rand()*.6});
   }
   const clouds=Array.from({length:6},(_,i)=>({x:-7+i*2.7,z:-7+(i%3)*1.3,y:3.7+(i%3)*.65,size:.68+rand()*.45,phase:rand()*8}));
-  const labels=[msg('Van ongebruikt naar hergebruik','From unused to reused'),msg('De wereld komt tot leven','The world comes to life'),msg('Minder nieuwe grondstoffen','Fewer new resources')];
+
   function resize(){const r=art.getBoundingClientRect();if(r.width<2||r.height<2)return;width=r.width;height=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx .setTransform(dpr,0,0,dpr,0,0);draw(performance.now(),true)}
   function face(points           ,color       ,stroke        ){ctx .fillStyle=color;ctx .beginPath();for(let i=0;i<points.length;i++){const [x,y]=points[i];i?ctx .lineTo(x,y):ctx .moveTo(x,y)}ctx .closePath();ctx .fill();if(stroke){ctx .strokeStyle=stroke;ctx .lineWidth=.5;ctx .stroke()}}
   function draw(now       ,force=false){
@@ -120,7 +193,6 @@ function carbon(){
    let p=reduced?1:section.offsetHeight>innerHeight+120?clamp((-r.top+innerHeight*.17)/(distance+innerHeight*.17)):Math.max(clamp((innerHeight-r.top)/(innerHeight+r.height*.22)),entered?clamp((now-entered)/4500)*.9:0);
    progress=reduced?p:lerp(progress,p,.11);const eased=smooth(progress);
    const n=Math.round(70*smooth((progress+.10)/.82));if(n!==lastCount){lastCount=n;metric.textContent=String(n)}
-   const ph=progress<.26?0:progress<.68?1:2;if(ph!==lastPhase){lastPhase=ph;phase.textContent=labels[ph]}
    ctx .clearRect(0,0,width,height);
    const scale=Math.min(width/17.6,height/15.5)*(1+.06*eased),cx=width*.51,cy=height*.53+scale*.65;
    // Perspective subtly changes with scroll, never copies the original site's camera or terrain.
@@ -189,7 +261,7 @@ function motion(){
  }
  document.querySelectorAll             ('.model-card,.feature').forEach(el=>{el.addEventListener('pointermove',ev=>{const r=el.getBoundingClientRect();el.style.setProperty('--tiltx',((ev.clientY-r.top)/r.height-.5)*-8+'deg');el.style.setProperty('--tilty',((ev.clientX-r.left)/r.width-.5)*8+'deg');el.style.setProperty('--spotx',(ev.clientX-r.left)+'px');el.style.setProperty('--spoty',(ev.clientY-r.top)+'px')});el.addEventListener('pointerleave',()=>{el.style.setProperty('--tiltx','0deg');el.style.setProperty('--tilty','0deg')})});
 }
-function start(){motion();nativePhones();carbon();sectionMotion()}
+function start(){motion();nativePhones();teardown();carbon();sectionMotion()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 
 function sectionMotion(){

@@ -15,7 +15,7 @@ fs.mkdirSync(out,{recursive:true});
 if(out!==project){fs.cpSync(path.join(project,'assets'),path.join(out,'assets'),{recursive:true});fs.writeFileSync(path.join(out,'.nojekyll'),'')}
 const put=(name,data)=>{const file=path.join(out,name);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,data)};
 for(const name of ['app','studio'])put('assets/'+name+'.js',stripTypeScriptTypes(fs.readFileSync(path.join(project,'src',name+'.ts'),'utf8'),{mode:'strip'}));
-const cssFiles=['style','premium','cinema','brand','experience','polish','v7'];
+const cssFiles=['style','premium','cinema','brand','experience','polish','v7','v8'];
 let css=cssFiles.map(name=>fs.readFileSync(path.join(project,'assets',name+'.css'),'utf8')).join('\n');
 css=fs.readFileSync(path.join(project,'assets/fonts.css'),'utf8')+'\n'+css.replace(/^@import[^\n]+$/gm,'');
 put('assets/site.css',css);
@@ -71,12 +71,12 @@ for(const [page,slug,nl,en] of pages)for(const lang of ['nl','en']){
 <meta name="twitter:description" content="${escape(desc)}">
 <meta name="twitter:image" content="${image}">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
-<link rel="stylesheet" href="${root}assets/site.css?v=10">
-${landing?`<link rel="preload" as="image" href="${root}assets/device/iphone-18-pro-max-rear.webp" fetchpriority="high">`:''}
-<script defer src="${root}assets/app.js?v=10"></script>
+<link rel="stylesheet" href="${root}assets/site.css?v=11">
+${page==='home'?`<link rel="preload" as="image" href="${root}assets/device/iphone-18-pro-max-rear.webp" fetchpriority="high">`:page==='business'?`<link rel="preload" as="image" href="${root}assets/media/iphone-12-teardown-preview.webp" fetchpriority="high">`:''}
+<script defer src="${root}assets/app.js?v=11"></script>
 ${landing?`<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>`:''}
-<script type="module" src="${root}assets/studio.js?v=10"></script>
+<script type="module" src="${root}assets/studio.js?v=11"></script>
 </head>
 <body data-page="${page}" data-lang="${lang}" data-root="${root}">
 <div id="app">${rendered}</div>

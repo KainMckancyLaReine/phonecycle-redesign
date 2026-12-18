@@ -51,7 +51,6 @@ body{color:var(--foreground)}
 .carbon-kicker,.carbon-source{color:#c3e1e2}
 .carbon-art{background:#77b2b1}
 .carbon-art canvas{border:none}
-.carbon-phase{bottom:22px;background:#103e4bd9;color:#fff;border-color:#def4ef55;font-size:12px}
 .carbon-fallback{color:#e0fff3;background:radial-gradient(ellipse,#8cbdaa,#2c6775)}
 /* Product model catalogue. Real logos and product-photo thumbnails. */
 .brand-choice{min-height:142px;justify-content:center;align-items:center;gap:14px}
@@ -112,7 +111,6 @@ body{color:var(--foreground)}
  .carbon-copy h2{font-size:clamp(32px,8vw,48px)}
  .carbon-copy p{font-size:14px;margin-top:12px}
  .carbon-art{height:clamp(320px,91vw,440px);min-height:320px}
- .carbon-phase{bottom:12px;padding:7px 10px;font-size:11px}
  .models{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .model-option{min-height:134px}
  .model-photo-sprite{width:83px;height:83px}

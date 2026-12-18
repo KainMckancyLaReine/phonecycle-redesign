@@ -172,8 +172,6 @@ body[data-page="business"] .step-display .stage-art{min-height:288px;max-height:
 .carbon-fallback{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#a5f4e3}
 .carbon-fallback svg{width:70%;height:70%}
 .carbon-ready .carbon-fallback{display:none}
-.carbon-phase{display:flex;align-items:center;gap:10px;position:absolute;bottom:35px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#c2efee;border:1px solid #a9e5e533;border-radius:99px;background:#0b3145bb;font-size:12px;padding:9px 14px;font-weight:500;backdrop-filter:blur(9px)}
-.phase-dot{width:7px;height:7px;flex:0 0 7px;background:#91ecde;border-radius:50%;box-shadow:0 0 0 4px #91ecde17}
 @media(max-width:1050px){
  .b2b-copy h1{font-size:clamp(43px,6.1vw,74px)}
  .b2b-benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -226,7 +224,6 @@ body[data-page="business"] .step-display .stage-art{min-height:288px;max-height:
  .carbon-copy p{font-size:13px;margin-top:11px;line-height:1.5}
  .carbon-source{font-size:10px;margin-top:8px}
  .carbon-art{min-height:190px;height:100%}
- .carbon-phase{bottom:12px;font-size:10px;padding:6px 9px;gap:7px}
 }
 @media(max-width:360px){.b2b-copy h1{font-size:33px}.b2b-benefit-grid{grid-template-columns:1fr}.b2b-benefit{min-height:0}.benefit-art{max-width:230px}.carbon-card{height:auto;min-height:600px}}
 @media(max-height:700px) and (max-width:760px){.carbon-experience{height:auto}.carbon-sticky{position:relative;min-height:0;padding:45px 0}.carbon-card{height:auto;min-height:570px;grid-template-rows:auto 280px}}

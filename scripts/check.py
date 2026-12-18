@@ -27,7 +27,12 @@ files=sorted(root.rglob('index.html'));assert len(files)==10,len(files)
 titles=set();descriptions=set();canonicals=set()
 pages={}
 for f in files:
- p=Page();p.feed(f.read_text());pages[f]=p
+ html=f.read_text();p=Page();p.feed(html);pages[f]=p
+ assert 'data-carbon-phase' not in html,(f,'removed CO2 phase label')
+ if 'for-businesses' in f.relative_to(root).parts:
+  assert html.count('data-teardown-id="708eaa5d195544918e5f70b69eedcdfa"')==1 and 'data-native-phone' not in html,(f,'business teardown')
+ elif f.relative_to(root).as_posix() in ('index.html','en/index.html'):
+  assert html.count('data-native-phone')==1 and 'data-teardown-id' not in html,(f,'home phone')
  assert p.tags.count('h1')==1,(f,'h1');assert p.tags.count('main')==1,(f,'main')
  assert len(set(p.ids))==len(p.ids),(f,[k for k,n in Counter(p.ids).items() if n>1])
  assert p.meta['robots'].startswith('index,follow' if production else 'noindex,follow')

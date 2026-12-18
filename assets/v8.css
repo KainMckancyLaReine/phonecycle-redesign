@@ -1,0 +1,29 @@
+/* V8 – exact licensed teardown in the business hero. Stable dimensions before, during and after load. */
+.b2b-hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(28px,4.4vw,70px)}
+.b2b-product{min-width:0;width:100%;align-self:center;animation:copyArrive .5s .1s both}
+.teardown-figure{width:100%;min-width:0;margin:0;display:grid;gap:12px}
+.teardown-stage{width:100%;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.18;min-height:0;max-height:560px;border-radius:26px;background:#212121;box-shadow:0 24px 60px #102e3826}
+.teardown-poster,.teardown-viewer{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.teardown-poster{object-fit:cover;object-position:center;background:#212121;transition:opacity .25s ease}
+.teardown-viewer{z-index:1;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.teardown-figure[data-teardown-state="ready"] .teardown-viewer{opacity:1;pointer-events:auto}
+.teardown-figure[data-teardown-state="ready"] .teardown-poster{opacity:0}
+.teardown-caption{min-height:34px;display:flex;gap:10px;justify-content:space-between;align-items:center;color:#4d6872;font-size:12px;line-height:1.4;padding-inline:2px}
+.teardown-credit{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.teardown-credit a{text-underline-offset:3px;text-decoration:underline;color:#476570}
+.teardown-fallback-link{display:inline-flex;align-items:center;gap:5px;font-weight:650;color:#07586c;white-space:nowrap;min-height:32px}
+.teardown-fallback-link svg{width:15px;height:15px}
+.teardown-figure[data-teardown-state="ready"] .teardown-fallback-link{display:none}
+.teardown-toggle{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #d2e2e2;border-radius:50%;background:#fff;color:#07586c;cursor:pointer;transition:background .22s}
+.teardown-toggle:hover{background:#e5f4f2}
+.teardown-toggle svg{width:17px;height:17px}
+@media(min-width:761px) and (max-width:1000px){.b2b-hero-grid{gap:26px}.teardown-stage{border-radius:22px;aspect-ratio:1.12}}
+@media(max-width:760px){
+ .b2b-hero-grid{grid-template-columns:minmax(0,1fr);gap:26px;padding-bottom:24px}
+ .b2b-product{max-width:520px;justify-self:center}
+ .teardown-stage{aspect-ratio:1.12;border-radius:20px;max-height:440px}
+ .teardown-figure{gap:8px}
+ .teardown-caption{font-size:11.5px;min-height:32px}
+}
+@media(max-width:370px){.teardown-stage{border-radius:18px}.teardown-caption{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.b2b-product{animation:none}.teardown-poster,.teardown-viewer{transition:none}}
