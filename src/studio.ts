@@ -15,7 +15,7 @@ async function nativePhones(){
   const front=host.querySelector<HTMLImageElement>('.device-front')!,rear=host.querySelector<HTMLImageElement>('.device-rear')!;
   let yaw=Math.PI-.32,pitch=.075,targetYaw=yaw,targetPitch=pitch,active=false,lastX=0,lastY=0,raf=0,visible=true;
   let renderer:any,scene:any,camera:any,phone:any,resize3d:()=>void=()=>{};
-  const update=()=>{yaw+=(targetYaw-yaw)*.18;pitch+=(targetPitch-pitch)*.18;
+  const update=()=>{yaw+=(targetYaw-yaw)*(reduced?1:.18);pitch+=(targetPitch-pitch)*(reduced?1:.18);
    photo.style.transform='rotateX('+(-pitch)+'rad) rotateY('+yaw+'rad)';
    if(phone&&renderer){phone.rotation.set(pitch,yaw,0,'YXZ');renderer.render(scene,camera)}
    const moving=Math.abs(targetYaw-yaw)+Math.abs(targetPitch-pitch)>.001;
@@ -30,9 +30,9 @@ async function nativePhones(){
   const obs=new IntersectionObserver(es=>{visible=!!es[0]?.isIntersecting;if(visible)render()},{rootMargin:'100px'});obs.observe(host);render();
   try{
    // Native Three.js is optional at runtime. The two-sided photographic turntable remains usable without WebGL.
-   if(!canvas.getContext('webgl2',{alpha:true,antialias:true}))continue;
+   const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'});if(!context)continue;
    const T=await(three??=import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js'));
-   renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+   renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true,powerPreference:'high-performance'});
    renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NoToneMapping;
    scene=new T.Scene();camera=new T.PerspectiveCamera(33,1,.1,70);camera.position.set(0,.1,7.5);camera.lookAt(0,0,0);
    scene.add(new T.HemisphereLight(0xfff8f6,0x42343b,2.1));
@@ -47,31 +47,32 @@ async function nativePhones(){
    const metal=new T.MeshStandardMaterial({color:0x653a49,metalness:.76,roughness:.27});phone.add(new T.Mesh(geometry,metal));
    const loader=new T.TextureLoader();const [screenTex,rearTex]=await Promise.all([loader.loadAsync(front.src),loader.loadAsync(rear.src)]);for(const tx of [screenTex,rearTex]){tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());tx.needsUpdate=true}
    const photographic=(tex:any)=>new T.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.3,side:T.FrontSide});
-   const plane=new T.PlaneGeometry(W,H);
+   function roundedFace(w:number,h:number,r:number){const g=new T.ShapeGeometry(rounded(w,h,r),36);const a=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<a.count;i++)uv.setXY(i,a.getX(i)/w+.5,a.getY(i)/h+.5);uv.needsUpdate=true;return g}
+   const plane=roundedFace(W,H,R);
    const screen=new T.Mesh(plane,photographic(screenTex));screen.position.z=D/2+.006;phone.add(screen);
    const back=new T.Mesh(plane,photographic(rearTex));back.rotation.y=Math.PI;back.position.z=-D/2-.006;phone.add(back);
    // Raised camera plateau uses the very same photographic detail, aligned with the rear surface.
-   const plateW=W*.91,plateH=H*.25,plateY=H*.349;
-   const plateGeo=new T.ExtrudeGeometry(rounded(plateW-.025,plateH-.025,.14),{depth:.056,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:4,curveSegments:18});plateGeo.translate(0,0,-.028);
+   const plateW=W*.89,plateH=H*.25,plateY=H*.349;
+   const plateGeo=new T.ExtrudeGeometry(rounded(plateW-.025,plateH-.025,.17),{depth:.056,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:6,curveSegments:32});plateGeo.translate(0,0,-.028);
    const plate=new T.Mesh(plateGeo,new T.MeshStandardMaterial({color:0x754350,metalness:.53,roughness:.35}));plate.position.set(0,plateY,-D/2-.035);phone.add(plate);
    function patch(texture:any,x:number,y:number,w:number,h:number){const t=texture.clone();t.repeat.set(w,h);t.offset.set(x,1-y-h);t.needsUpdate=true;return t}
-   const bump=new T.Mesh(new T.PlaneGeometry(plateW,plateH),photographic(patch(rearTex,.045,.026,.91,.25)));
+   const bump=new T.Mesh(roundedFace(plateW,plateH,.182),photographic(patch(rearTex,.055,.026,.89,.25)));
    bump.rotation.y=Math.PI;bump.position.set(0,plateY,-D/2-.074);phone.add(bump);
    // Three separate protruding lens rings, with photographic glass on each lens surface.
    for(const [u,v,r] of [[.186,.088,.105],[.419,.149,.106],[.187,.205,.107]]){
     const rr=W*r;const x=(.5-u)*W,y=(.5-v)*H;
-    const ring=new T.Mesh(new T.CylinderGeometry(rr,rr+.007,.042,48),new T.MeshStandardMaterial({color:0x39212c,roughness:.18,metalness:.8}));
+    const ring=new T.Mesh(new T.CylinderGeometry(rr,rr+.007,.042,64),new T.MeshStandardMaterial({color:0x39212c,roughness:.18,metalness:.8}));
     ring.rotation.x=Math.PI/2;ring.position.set(x,y,-D/2-.088);phone.add(ring);
-    const disc=new T.Mesh(new T.CircleGeometry(rr*.95,48),photographic(patch(rearTex,u-r,v-r*W/H,r*2,r*2*W/H)));
+    const disc=new T.Mesh(new T.CircleGeometry(rr*.95,64),photographic(patch(rearTex,u-r,v-r*W/H,r*2,r*2*W/H)));
     disc.rotation.y=Math.PI;disc.position.set(x,y,-D/2-.113);phone.add(disc)
    }
    // Side details including the power and volume buttons.
    const buttonMat=new T.MeshStandardMaterial({color:0x855162,metalness:.7,roughness:.33});
    for(const [side,y,h] of [[1,.31,.38],[-1,.61,.22],[-1,.21,.23],[-1,.97,.13]]){
-    const b=new T.Mesh(new T.BoxGeometry(.034,h,.068),buttonMat);b.position.set(side*(W/2+.004),y,0);phone.add(b)
+    const b=new T.Mesh(new T.CapsuleGeometry(.017,h-.034,6,12),buttonMat);b.scale.z=1.65;b.position.set(side*(W/2+.004),y,0);phone.add(b)
    }
-   resize3d=()=>{const r=host.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.position.z=camera.aspect<.82?8.7:7.45;camera.updateProjectionMatrix();render()};
-   const ro=new ResizeObserver(resize3d);ro.observe(host);resize3d();update();host.classList.add('native-ready');canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();host.classList.remove('native-ready');renderer=undefined});
+   resize3d=()=>{const r=host.getBoundingClientRect();if(!renderer||!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.position.z=camera.aspect<.82?8.7:7.45;camera.updateProjectionMatrix();render()};
+   const ro=new ResizeObserver(resize3d);ro.observe(host);resize3d();render();host.classList.add('native-ready');canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();host.classList.remove('native-ready');renderer=undefined});
    addEventListener('pagehide',()=>{ro.disconnect();obs.disconnect();renderer?.dispose()},{once:true})
   }catch{host.classList.remove('native-ready')}
  }
@@ -147,7 +148,7 @@ function carbon(){
    for(const cloud of clouds){const x=cloud.x+(reduced?0:Math.sin(tm*.10+cloud.phase)*.75),z=cloud.z,y=cloud.y;ctx!.globalAlpha=.66;for(let j=0;j<3;j++)cube({x:x+j*.61,z:z+(j%2)*.24,y:y+(j===1?.20:0),h:.28,size:cloud.size,top:'#ecf8ee',left:'#c4e3dc',right:'#a4ced0'});ctx!.globalAlpha=1}
    section.style.setProperty('--carbon-progress',progress.toFixed(3));section.classList.add('carbon-ready');
   }
-  function tick(now:number){if(!visible){raf=0;return}draw(now);if(!reduced)raf=requestAnimationFrame(tick)}
+  let lastFrame=0;function tick(now:number){if(!visible){raf=0;return}if(!document.hidden&&now-lastFrame>=33){lastFrame=now;draw(now)}if(!reduced)raf=requestAnimationFrame(tick)}
   const ro=new ResizeObserver(resize);ro.observe(art);resize();
   const io=new IntersectionObserver(es=>{visible=!!es[0]?.isIntersecting;if(visible){if(!entered)entered=performance.now();if(!raf){if(reduced)draw(performance.now(),true);else raf=requestAnimationFrame(tick)}}else{cancelAnimationFrame(raf);raf=0}},{rootMargin:'120px'});io.observe(section);
   addEventListener('pagehide',()=>{cancelAnimationFrame(raf);ro.disconnect();io.disconnect()},{once:true})
@@ -157,42 +158,25 @@ function carbon(){
 function motion(){
  const gsap=(window as any).gsap,ST=(window as any).ScrollTrigger,Lenis=(window as any).Lenis;
  if(gsap&&ST)gsap.registerPlugin(ST);
- if(!reduced&&Lenis&&matchMedia('(pointer:fine)').matches){
-  try{const lenis=new Lenis({duration:1.04,smoothWheel:true,anchors:true});
-   if(gsap&&ST){lenis.on('scroll',ST.update);gsap.ticker.add((s:number)=>lenis.raf(s*1000));gsap.ticker.lagSmoothing(0)}
-   else{const raf=(n:number)=>{lenis.raf(n);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
-  }catch{}
- }
  if(reduced)return;
- document.querySelectorAll<HTMLElement>('.section-heading h2,.about-text h2,.story-text h2,.final-cta h2').forEach(el=>{
+ document.querySelectorAll<HTMLElement>('.section-heading h2,.about-text h2,.reuse-copy h2,.final-cta h2').forEach(el=>{
   if(el.childNodes.length!==1||el.firstChild?.nodeType!==3)return;
-  const words=(el.textContent||'').trim().split(/\s+/);el.setAttribute('aria-label',el.textContent||'');el.innerHTML=words.map((w,i)=>'<span class="motion-word" style="--word-delay:'+Math.min(i*47,470)+'ms"><span>'+w.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span></span>').join(' ');
+  const words=(el.textContent||'').trim().split(/\s+/);el.setAttribute('aria-label',el.textContent||'');el.innerHTML=words.map((w,i)=>'<span aria-hidden="true" class="motion-word" style="--word-delay:'+Math.min(i*47,470)+'ms"><span>'+w.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span></span>').join(' ');
   const obs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){el.classList.add('words-in');obs.disconnect()}},{threshold:.17});obs.observe(el);
  });
  if(gsap&&ST){
   const visuals=document.querySelectorAll<HTMLElement>('[data-photo-story]');
   visuals.forEach(v=>{const im=v.querySelector('img');if(im)gsap.fromTo(im,{scale:1.13,yPercent:-4},{scale:1,yPercent:4,ease:'none',scrollTrigger:{trigger:v,start:'top bottom',end:'bottom top',scrub:1.05}})});
-  const product=document.querySelector('.products-section');if(product)gsap.fromTo('.model-photo img',{y:46,scale:.92},{y:-10,scale:1.045,stagger:.07,ease:'none',scrollTrigger:{trigger:product,start:'top 94%',end:'bottom 30%',scrub:.95}});
+  const product=document.querySelector('.products-section');if(product)gsap.fromTo('.model-photo img',{y:14,scale:.98},{y:0,scale:1.015,stagger:.07,ease:'none',scrollTrigger:{trigger:product,start:'top 94%',end:'bottom 30%',scrub:.95}});
   
   const process=document.querySelector('.process-layout .step-display');if(process)new MutationObserver(()=>{const art=process.querySelector('.stage-art');const txt=process.querySelector('.stage-copy');if(art)gsap.fromTo(art,{autoAlpha:0,scale:.94,x:25},{autoAlpha:1,scale:1,x:0,duration:.72,ease:'power3.out'});if(txt)gsap.fromTo(txt,{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.54,delay:.1,ease:'power3.out'})}).observe(process,{childList:true});
   const wiz=document.querySelector('#wizard-content');if(wiz)new MutationObserver(()=>{gsap.fromTo(wiz,{autoAlpha:.2,y:12},{autoAlpha:1,y:0,duration:.34,ease:'power2.out',overwrite:true})}).observe(wiz,{childList:true});
  }
  document.querySelectorAll<HTMLElement>('.model-card,.feature').forEach(el=>{el.addEventListener('pointermove',ev=>{const r=el.getBoundingClientRect();el.style.setProperty('--tiltx',((ev.clientY-r.top)/r.height-.5)*-8+'deg');el.style.setProperty('--tilty',((ev.clientX-r.left)/r.width-.5)*8+'deg');el.style.setProperty('--spotx',(ev.clientX-r.left)+'px');el.style.setProperty('--spoty',(ev.clientY-r.top)+'px')});el.addEventListener('pointerleave',()=>{el.style.setProperty('--tiltx','0deg');el.style.setProperty('--tilty','0deg')})});
 }
-function start(){motion();nativePhones();carbon();orbits();sectionMotion()}
+function start(){motion();nativePhones();carbon();sectionMotion()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 
-function orbits(){
- document.querySelectorAll<HTMLElement>('[data-orbit]').forEach(host=>{
-  const items=[...host.querySelectorAll<HTMLElement>('.orbit-device')];let visible=false,start=performance.now(),raf=0,hover=false,angle=0,last=0;
-  const tick=(now:number)=>{if(!visible){raf=0;return}const dt=last?Math.min(.04,(now-last)/1000):0;last=now;if(!reduced&&!hover)angle+=dt*.15;
-   const r=host.getBoundingClientRect(),rx=r.width*.335,ry=r.height*.30;items.forEach((item,i)=>{const a=angle+i/items.length*Math.PI*2;const z=Math.sin(a),s=.83+(z+1)*.12;item.style.transform='translate(-50%,-50%) translate('+Math.cos(a)*rx+'px,'+z*ry+'px) rotate('+Math.cos(a)*-11+'deg) scale('+s+')';item.style.zIndex=String(10+Math.round(z*9));item.style.opacity=String(.88+(z+1)*.06)});if(!reduced)raf=requestAnimationFrame(tick)
-  };
-  host.addEventListener('pointerenter',()=>hover=true);host.addEventListener('pointerleave',()=>hover=false);host.addEventListener('focusin',()=>hover=true);host.addEventListener('focusout',()=>hover=false);
-  const io=new IntersectionObserver(es=>{visible=!!es[0]?.isIntersecting;if(visible&&!raf){last=0;raf=requestAnimationFrame(tick)}else if(!visible){cancelAnimationFrame(raf);raf=0}});io.observe(host);
-  new ResizeObserver(()=>{if(reduced&&visible)tick(performance.now())}).observe(host)
- })
-}
 function sectionMotion(){
  if(reduced)return;
  const sections=[...document.querySelectorAll<HTMLElement>('main>section,main>header')];

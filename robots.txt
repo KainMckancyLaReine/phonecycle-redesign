@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Preview pages deliberately declare noindex,follow in HTML.

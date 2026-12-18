@@ -1,0 +1,60 @@
+/* V6 – editorial photography, camera silhouette, stable document layout and progressive enhancement. */
+:root{--content-ink:#193746;--readable:#3f5964;--focus:#006e7d}
+html{scroll-padding-top:112px;scrollbar-gutter:stable}
+body{overflow-x:clip;line-height:1.65}
+#progress-line{width:100%;transform:scaleX(0);transform-origin:left center;will-change:transform}
+.loader{display:none!important}
+:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+#main:focus{outline:none}
+.js .reveal{opacity:1;transform:none}
+.js .reveal.visible{animation:gentleArrival .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gentleArrival{from{transform:translateY(12px);opacity:.82}to{transform:none;opacity:1}}
+.motion-word>span{transform:none;opacity:1}
+.words-in .motion-word>span{animation:wordArrival .65s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--word-delay)}
+@keyframes wordArrival{from{transform:translateY(.6em);opacity:.45}to{transform:none;opacity:1}}
+.v3-hero-copy,.b2b-copy,.reuse-copy,.stage-copy,.wizard-box,.wizard-content,.fleet-controls,.fleet-result,.model-card{min-width:0}
+.v3-hero h1,.b2b-copy h1{line-height:1.04;letter-spacing:-.05em}
+.v3-hero h1 .title-line>span,.b2b-copy h1 .title-line>span{overflow-wrap:anywhere}
+.v3-hero-copy>p,.b2b-copy>p{line-height:1.65}
+.nav a,.footer a,.btn,.step-tab,.menu-button{touch-action:manipulation}
+.footer-heading{font-size:15px;line-height:1.4;letter-spacing:0;font-weight:650;margin-bottom:12px;color:#fff}
+.footer .brand-original{max-width:180px}
+.reuse-story{padding:clamp(64px,9vw,140px) 0;background:#edf6f5;overflow:hidden}
+.reuse-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,6vw,90px);align-items:center}
+.reuse-copy h2{color:var(--foreground);font-size:clamp(39px,5.1vw,76px);letter-spacing:-.06em;line-height:1.04}
+.reuse-copy p{color:var(--readable);font-size:clamp(16px,1.32vw,19px);margin:24px 0 30px;max-width:440px;line-height:1.7}
+.reuse-visual{margin:0;position:relative;overflow:hidden;isolation:isolate;border-radius:26px;aspect-ratio:1.18;background:#b8c5c6;box-shadow:0 24px 60px #123b4920}
+.reuse-visual img{width:100%;height:100%;object-fit:cover;object-position:50% 49%;transform:scale(1.09) translateY(calc((var(--section-scrub,.5) - .5) * 5%));will-change:transform}
+.section-in-view .reuse-visual{animation:photoReveal .9s cubic-bezier(.16,.76,.2,1) both}
+@keyframes photoReveal{from{clip-path:inset(5% 7% 5% 7% round 26px)}to{clip-path:inset(0 round 26px)}}
+.photo-device img{box-shadow:none}
+.rear-face{position:absolute;inset:0;transform:rotateY(180deg) translateZ(6.5px);transform-style:preserve-3d;backface-visibility:hidden;border-radius:17% / 8%}
+.rear-face .device-rear{transform:none}
+.camera-relief{position:absolute;left:5.5%;top:2.6%;width:89%;height:25%;border-radius:16% / 30%;background-image:var(--rear-image);background-size:112.36% 400%;background-position:50% 3.47%;transform:translateZ(2.4px);backface-visibility:hidden;box-shadow:0 1px 2px #32182266}
+.device-side{position:absolute;inset:1px;left:1px;top:1px;width:auto;height:auto;transform:none;border-radius:17% / 8%;background:linear-gradient(90deg,#522d3b,#996474 10%,#572f3e 50%,#9d6977 92%,#3e2632);box-shadow:0 0 0 1px #704552}
+.edge-rail{position:absolute;top:8%;height:84%;width:13px;border-radius:3px;background:linear-gradient(90deg,#4c2634,#ae7886 50%,#583241);transform:rotateY(90deg)}
+.edge-rail.left{left:-6px}.edge-rail.right{right:-6px}
+.model-photo{overflow:hidden}.model-photo img{object-fit:contain;max-width:100%;max-height:100%}
+.step-display{min-width:0;max-height:none;overflow:visible}
+.stage-art{min-width:0}
+.process-facts li{line-height:1.5}
+.desk-device small,.mini-row small,.process-facts li{font-size:max(12px, .8rem)}
+.legal .official h2{font-size:clamp(24px,3vw,34px);line-height:1.2}
+.model-option[hidden],.wizard-actions[hidden],.wizard-top[hidden],[hidden]{display:none!important}
+.wizard-content input:not([type=radio]):not([type=checkbox]){max-width:100%;min-width:0}
+.wizard-content .model-option{min-width:0;overflow-wrap:anywhere}
+.reuse-story .btn,.wizard-actions .btn{min-height:48px}
+@media(max-width:900px){.reuse-layout{gap:36px}.reuse-copy h2{font-size:clamp(34px,5.7vw,57px)}}
+@media(max-width:760px){
+ html{scroll-padding-top:92px}
+ .v3-hero h1{font-size:clamp(35px,10.4vw,70px)}.b2b-copy h1{font-size:clamp(29px,8.5vw,58px)}
+ .reuse-layout{grid-template-columns:1fr;gap:28px}.reuse-copy h2{font-size:clamp(36px,9vw,57px)}.reuse-copy p{margin:18px 0 24px}
+ .reuse-visual{aspect-ratio:1.24;border-radius:20px}
+ .bare-phone,.b2b-product .bare-phone{height:clamp(310px,95vw,480px)}
+ .v3-hero-inner,.b2b-hero-grid{gap:14px}
+ .wizard-content,.wizard-box,.fleet-quote{min-width:0;max-width:100%}
+ .model-option .model-photo-sprite{max-width:100%}
+ .footer-heading{font-size:14px}
+}
+@media(max-width:370px){.wizard-actions{gap:8px}.wizard-actions .btn{padding-inline:13px;font-size:13px}.desk-device{gap:5px}.desk-device span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.reuse-visual img{transform:none;will-change:auto}.js .reveal.visible,.words-in .motion-word>span,.section-in-view .reuse-visual{animation:none!important}}
